@@ -16,7 +16,6 @@ export default function Hero() {
               <LocalizedText message="manifesting" />
             </span>{" "}
             <LocalizedText message="ideasInto" />{" "}
-            <br className="hidden sm:block" />
             <span className="text-brand">
               <LocalizedText message="applications" />
             </span>
