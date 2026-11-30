@@ -15,6 +15,7 @@ export const globalMessages = {
     message: "Mensaje", newAppIdea: "Nueva idea de aplicación", messagePlaceholder: "Hablemos sobre tu idea de aplicación",
     sending: "Enviando…", sendMessage: "Enviar mensaje", contactSuccess: "Mensaje enviado — te responderé pronto.",
     allProjects: "Mis proyectos y trabajos de código abierto", projectIntro: "Cada aplicación publicada, portal recuperado y proyecto paralelo de larga duración — desde trabajos de clientes hasta aplicaciones que sigo manteniendo por diversión años después.", githubProfile: "Perfil de GitHub",
+    sourceCode: "Código fuente en GitHub", builtBy: "Creado por", availableOn: "Disponible en", getAppToday: "Obtén {appName} hoy", freeOffline: "Descarga gratuita y excelente funcionamiento sin conexión.", appPreview: "{appName} en la pantalla de un teléfono",
   },
   sw: {
     aboutMe: "Kunihusu", myProjects: "Miradi yangu", techBlog: "Blogu ya Tek",
@@ -30,6 +31,7 @@ export const globalMessages = {
     message: "Ujumbe", newAppIdea: "Wazo jipya la programu", messagePlaceholder: "Tuanze mazungumzo kuhusu wazo lako la programu",
     sending: "Inatuma…", sendMessage: "Tuma ujumbe", contactSuccess: "Ujumbe umetumwa — nitakujibu hivi karibuni.",
     allProjects: "Miradi yangu na kazi za chanzo huria", projectIntro: "Kila programu iliyozinduliwa, tovuti iliyofufuliwa, na mradi wa pembeni wa muda mrefu — kuanzia kazi za wateja hadi programu ambazo bado nazitunza kwa furaha miaka baadaye.", githubProfile: "Wasifu wa GitHub",
+    sourceCode: "Msimbo wa chanzo kwenye GitHub", builtBy: "Imetengenezwa na", availableOn: "Inapatikana kwenye", getAppToday: "Pata {appName} leo", freeOffline: "Ni bure kupakua na inafanya kazi vizuri bila mtandao.", appPreview: "{appName} kwenye skrini ya simu",
   },
   tr: {
     aboutMe: "Hakkımda", myProjects: "Projelerim", techBlog: "Teknoloji blogu",
@@ -45,5 +47,6 @@ export const globalMessages = {
     message: "Mesaj", newAppIdea: "Yeni uygulama fikri", messagePlaceholder: "Uygulama fikriniz hakkında konuşalım",
     sending: "Gönderiliyor…", sendMessage: "Mesaj gönder", contactSuccess: "Mesaj gönderildi — yakında yanıt vereceğim.",
     allProjects: "Projelerim ve açık kaynak çalışmalarım", projectIntro: "Yayınlanan her uygulama, yeniden hayata geçirilen portal ve uzun soluklu yan proje — müşteri işlerinden yıllar sonra bile keyifle sürdürdüğüm uygulamalara kadar.", githubProfile: "GitHub profili",
+    sourceCode: "GitHub’da kaynak kod", builtBy: "Geliştiren", availableOn: "Şuralarda mevcut", getAppToday: "{appName} bugün edinin", freeOffline: "İndirmesi ücretsizdir ve çevrimdışı da harika çalışır.", appPreview: "Telefon ekranında {appName}",
   },
 } satisfies Partial<Record<LocaleCode, Translations>>;

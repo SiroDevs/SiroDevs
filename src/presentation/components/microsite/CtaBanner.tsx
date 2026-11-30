@@ -3,6 +3,8 @@
 import Image from "next/image";
 
 import type { AppInfo } from "@/domain/entities/app-entity";
+import { formatMessage } from "@/presentation/localization/format";
+import { useLocale } from "@/presentation/localization/LocaleProvider";
 import { detectDevice, getStoreVisibility } from "@/presentation/lib/device";
 import { useMemo } from "react";
 
@@ -19,6 +21,7 @@ export default function CtaBanner({
   iosUrl,
   ctaGradient,
 }: CtaBannerProps) {
+  const { translate } = useLocale();
   const storeVisibility = useMemo(() => {
     if (typeof window === "undefined") return "all" as const;
     return getStoreVisibility(detectDevice(), iosUrl);
@@ -34,10 +37,10 @@ export default function CtaBanner({
         className={`relative overflow-hidden rounded-3xl bg-gradient-to-br ${ctaGradient} px-6 py-14 text-center sm:px-12 sm:py-16`}
       >
         <h2 className="font-display text-2xl font-bold text-white sm:text-3xl">
-          Get {info.appName} today
+          {formatMessage(translate("getAppToday"), { appName: info.appName })}
         </h2>
         <p className="mx-auto mt-2 max-w-sm text-sm text-white/80 sm:text-base">
-          Free to download, and works great offline.
+          {translate("freeOffline")}
         </p>
 
         <div className="mt-7 flex flex-col items-center gap-3">

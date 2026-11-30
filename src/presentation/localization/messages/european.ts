@@ -15,6 +15,7 @@ export const europeanMessages = {
     message: "الرسالة", newAppIdea: "فكرة تطبيق جديدة", messagePlaceholder: "لنبدأ محادثة حول فكرة تطبيقك",
     sending: "جارٍ الإرسال…", sendMessage: "إرسال الرسالة", contactSuccess: "تم إرسال الرسالة — سأرد عليك قريبًا.",
     allProjects: "مشاريعي وأعمالي مفتوحة المصدر", projectIntro: "كل تطبيق تم إطلاقه، وكل بوابة تم إحياؤها، وكل مشروع جانبي طويل الأمد — من أعمال العملاء إلى التطبيقات التي ما زلت أطورها للمتعة بعد سنوات.", githubProfile: "ملف GitHub الشخصي",
+    sourceCode: "الشيفرة المصدرية على GitHub", builtBy: "طُوّر بواسطة", availableOn: "متاح على", getAppToday: "احصل على {appName} اليوم", freeOffline: "تنزيل مجاني ويعمل دون اتصال.", appPreview: "{appName} معروض على شاشة هاتف",
   },
   de: {
     aboutMe: "Über mich", myProjects: "Meine Projekte", techBlog: "Tech-Blog",
@@ -30,6 +31,7 @@ export const europeanMessages = {
     message: "Nachricht", newAppIdea: "Neue App-Idee", messagePlaceholder: "Lass uns über deine App-Idee sprechen",
     sending: "Wird gesendet…", sendMessage: "Nachricht senden", contactSuccess: "Nachricht gesendet — ich melde mich bald.",
     allProjects: "Meine Projekte & Open-Source-Arbeit", projectIntro: "Jede veröffentlichte App, jedes wiederbelebte Portal und jedes langjährige Nebenprojekt — von Kundenarbeit bis zu Apps, die ich auch Jahre später noch aus Freude pflege.", githubProfile: "GitHub-Profil",
+    sourceCode: "Quellcode auf GitHub", builtBy: "Erstellt von", availableOn: "Verfügbar für", getAppToday: "{appName} noch heute holen", freeOffline: "Kostenlos herunterzuladen und offline nutzbar.", appPreview: "{appName} auf einem Smartphone-Bildschirm",
   },
   fr: {
     aboutMe: "À propos de moi", myProjects: "Mes projets", techBlog: "Blog technique",
@@ -45,6 +47,7 @@ export const europeanMessages = {
     message: "Message", newAppIdea: "Nouvelle idée d’application", messagePlaceholder: "Parlons de votre idée d’application",
     sending: "Envoi en cours…", sendMessage: "Envoyer le message", contactSuccess: "Message envoyé — je vous répondrai bientôt.",
     allProjects: "Mes projets et travaux open source", projectIntro: "Chaque application livrée, portail relancé et projet parallèle de longue date — des travaux clients aux applications que je continue d’entretenir par plaisir, des années plus tard.", githubProfile: "Profil GitHub",
+    sourceCode: "Code source sur GitHub", builtBy: "Créé par", availableOn: "Disponible sur", getAppToday: "Télécharger {appName} aujourd’hui", freeOffline: "Téléchargement gratuit et fonctionnement hors ligne.", appPreview: "{appName} affiché sur un écran de téléphone",
   },
   it: {
     aboutMe: "Chi sono", myProjects: "I miei progetti", techBlog: "Blog tecnico",
@@ -60,6 +63,7 @@ export const europeanMessages = {
     message: "Messaggio", newAppIdea: "Nuova idea per un’app", messagePlaceholder: "Parliamo della tua idea per un’app",
     sending: "Invio in corso…", sendMessage: "Invia messaggio", contactSuccess: "Messaggio inviato — ti risponderò presto.",
     allProjects: "I miei progetti e lavori open source", projectIntro: "Ogni app pubblicata, portale rilanciato e progetto secondario di lunga durata — dal lavoro per i clienti alle app che continuo a mantenere per piacere, anche anni dopo.", githubProfile: "Profilo GitHub",
+    sourceCode: "Codice sorgente su GitHub", builtBy: "Creato da", availableOn: "Disponibile su", getAppToday: "Scarica {appName} oggi", freeOffline: "Gratuita da scaricare e perfetta anche offline.", appPreview: "{appName} mostrato sullo schermo di un telefono",
   },
   "pt-BR": {
     aboutMe: "Sobre mim", myProjects: "Meus projetos", techBlog: "Blog de tecnologia",
@@ -75,6 +79,7 @@ export const europeanMessages = {
     message: "Mensagem", newAppIdea: "Nova ideia de aplicativo", messagePlaceholder: "Vamos conversar sobre a sua ideia de aplicativo",
     sending: "Enviando…", sendMessage: "Enviar mensagem", contactSuccess: "Mensagem enviada — responderei em breve.",
     allProjects: "Meus projetos e trabalhos de código aberto", projectIntro: "Cada aplicativo lançado, portal recuperado e projeto paralelo de longa duração — do trabalho para clientes aos aplicativos que ainda mantenho por diversão, anos depois.", githubProfile: "Perfil do GitHub",
+    sourceCode: "Código-fonte no GitHub", builtBy: "Criado por", availableOn: "Disponível em", getAppToday: "Baixe {appName} hoje", freeOffline: "Gratuito para baixar e funciona muito bem offline.", appPreview: "{appName} mostrado na tela de um celular",
   },
   ru: {
     aboutMe: "Обо мне", myProjects: "Мои проекты", techBlog: "Технический блог",
@@ -90,5 +95,6 @@ export const europeanMessages = {
     message: "Сообщение", newAppIdea: "Новая идея приложения", messagePlaceholder: "Давайте поговорим о вашей идее приложения",
     sending: "Отправка…", sendMessage: "Отправить сообщение", contactSuccess: "Сообщение отправлено — я скоро отвечу.",
     allProjects: "Мои проекты и open-source работы", projectIntro: "Каждое выпущенное приложение, восстановленный портал и долгий сторонний проект — от клиентских работ до приложений, которые я продолжаю поддерживать для удовольствия спустя годы.", githubProfile: "Профиль GitHub",
+    sourceCode: "Исходный код на GitHub", builtBy: "Создано", availableOn: "Доступно на", getAppToday: "Скачать {appName}", freeOffline: "Бесплатно скачивается и отлично работает офлайн.", appPreview: "{appName} на экране телефона",
   },
 } satisfies Partial<Record<LocaleCode, Translations>>;

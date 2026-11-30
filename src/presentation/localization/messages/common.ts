@@ -41,4 +41,10 @@ export const englishMessages: Translations = {
   projectIntro:
     "Every shipped app, revived portal, and long-running side project — from client work to apps I still maintain for fun, years later.",
   githubProfile: "GitHub Profile",
+  sourceCode: "Source code on GitHub",
+  builtBy: "Built by",
+  availableOn: "Available on",
+  getAppToday: "Get {appName} today",
+  freeOffline: "Free to download, and works great offline.",
+  appPreview: "{appName} shown on a phone screen",
 };

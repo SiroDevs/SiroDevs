@@ -62,6 +62,12 @@ export type TranslationKey =
   | "contactSuccess"
   | "allProjects"
   | "projectIntro"
-  | "githubProfile";
+  | "githubProfile"
+  | "sourceCode"
+  | "builtBy"
+  | "availableOn"
+  | "getAppToday"
+  | "freeOffline"
+  | "appPreview";
 
 export type Translations = Record<TranslationKey, string>;

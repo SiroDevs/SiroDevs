@@ -5,6 +5,8 @@ import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 
 import type { AppInfo } from "@/domain/entities/app-entity";
+import { formatMessage } from "@/presentation/localization/format";
+import { useLocale } from "@/presentation/localization/LocaleProvider";
 import { useDevice } from "@/presentation/hooks/useDevice";
 import { detectDevice, getStoreVisibility } from "@/presentation/lib/device";
 
@@ -31,6 +33,7 @@ export default function HeroSection({
   availabilityText,
   rotateIntervalMs = 2800,
 }: HeroSectionProps) {
+  const { translate } = useLocale();
   const [index, setIndex] = useState(0);
   const device = useDevice();
 
@@ -147,7 +150,7 @@ export default function HeroSection({
             </div>
 
             <p className="text-xs text-ink-faint dark:text-cloud-soft">
-              Available on {availabilityText}
+              {translate("availableOn")} {availabilityText}
             </p>
           </div>
         </div>
@@ -161,7 +164,9 @@ export default function HeroSection({
           >
             <Image
               src={heroImage}
-              alt={`${info.appName} shown on a phone screen`}
+              alt={formatMessage(translate("appPreview"), {
+                appName: info.appName,
+              })}
               fill
               sizes="(min-width: 1024px) 55vw, 92vw"
               className="object-contain drop-shadow-2xl"
