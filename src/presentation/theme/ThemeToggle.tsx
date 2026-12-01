@@ -3,8 +3,10 @@
 import { useTheme } from "next-themes";
 import { useEffect, useState } from "react";
 import { Moon, Sun } from "lucide-react";
+import { useLocale } from "@/presentation/localization/LocaleProvider";
 
 export default function ThemeToggle() {
+  const { translate } = useLocale();
   const { resolvedTheme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
 
@@ -20,7 +22,9 @@ export default function ThemeToggle() {
     <button
       type="button"
       onClick={() => setTheme(isDark ? "light" : "dark")}
-      aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
+      aria-label={
+        isDark ? translate("switchToLight") : translate("switchToDark")
+      }
       className="group relative flex h-9 w-9 items-center justify-center rounded-full border border-ink/15 dark:border-cloud/15 text-ink dark:text-cloud transition-colors hover:border-brand hover:text-brand"
     >
       <Sun

@@ -1,13 +1,17 @@
 import { Eyebrow, RedDot } from "@/presentation/components/ui/Eyebrow";
+import LocalizedText from "@/presentation/localization/LocalizedText";
 
 export default function About() {
   return (
     <section id="about" className="container-page py-5 sm:py-5">
       <div className="space-y-5">
         <div>
-          <Eyebrow>about</Eyebrow>
+          <Eyebrow>
+            <LocalizedText message="about" />
+          </Eyebrow>
           <h2 className="font-display text-3xl font-semibold tracking-tight text-ink dark:text-cloud sm:text-4xl">
-            About Siro<RedDot />
+            <LocalizedText message="aboutSiro" />
+            <RedDot />
           </h2>
         </div>
 

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import "./globals.css";
+import LocaleProvider from "@/presentation/localization/LocaleProvider";
 import ThemeProvider from "@/presentation/theme/ThemeProvider";
 import { site } from "@/config/site";
 
@@ -61,7 +62,9 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body className="bg-grain">
-        <ThemeProvider>{children}</ThemeProvider>
+        <LocaleProvider>
+          <ThemeProvider>{children}</ThemeProvider>
+        </LocaleProvider>
       </body>
     </html>
   );

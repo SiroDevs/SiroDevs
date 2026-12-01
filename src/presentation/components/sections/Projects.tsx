@@ -3,6 +3,7 @@ import { ArrowUpRight, FolderGit2 } from "lucide-react";
 import { Card } from "@/presentation/components/ui/Card";
 import { Tag } from "@/presentation/components/ui/Tag";
 import { Eyebrow, RedDot } from "@/presentation/components/ui/Eyebrow";
+import LocalizedText from "@/presentation/localization/LocalizedText";
 import { featuredProjects } from "@/infrastructure/content/projects.data";
 
 export default function Projects() {
@@ -10,9 +11,12 @@ export default function Projects() {
     <section id="projects" className="container-page py-5 sm:py-10">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <Eyebrow>projects</Eyebrow>
+          <Eyebrow>
+            <LocalizedText message="projects" />
+          </Eyebrow>
           <h2 className="font-display text-3xl font-semibold tracking-tight text-ink dark:text-cloud sm:text-4xl">
-            Siro On Projects<RedDot />
+            <LocalizedText message="siroOnProjects" />
+            <RedDot />
           </h2>
         </div>
       </div>
@@ -64,7 +68,7 @@ export default function Projects() {
           className="inline-flex items-center gap-2 rounded-full border border-ink/15 dark:border-cloud/15 px-6 py-3 font-mono text-sm text-ink dark:text-cloud transition-colors hover:border-brand hover:text-brand"
         >
           <FolderGit2 size={16} />
-          View All My Projects &amp; Open Source Work
+          <LocalizedText message="viewAllProjects" />
         </Link>
       </div>
     </section>

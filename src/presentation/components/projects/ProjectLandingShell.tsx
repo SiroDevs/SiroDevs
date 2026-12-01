@@ -1,5 +1,6 @@
 import Navbar from "@/presentation/components/navigation/Navbar";
 import Footer from "@/presentation/components/navigation/Footer";
+import LanguageSwitcher from "@/presentation/localization/LanguageSwitcher";
 import ScrollToTop from "@/presentation/components/ui/ScrollToTop";
 import ThemeToggle from "@/presentation/theme/ThemeToggle";
 import { projectAccentStyles, type ProjectAccent } from "./project-accent";
@@ -43,6 +44,7 @@ export default function ProjectLandingShell({
               ))}
             </div>
             <div className="flex shrink-0 items-center gap-2">
+              <LanguageSwitcher />
               <ThemeToggle />
               <a
                 href={navigation.action.href}

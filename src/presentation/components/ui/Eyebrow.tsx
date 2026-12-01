@@ -1,4 +1,6 @@
-export function Eyebrow({ children }: { children: string }) {
+import type { ReactNode } from "react";
+
+export function Eyebrow({ children }: { children: ReactNode }) {
   return <p className="eyebrow mb-4">{children}</p>;
 }
 

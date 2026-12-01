@@ -6,6 +6,7 @@ import ScrollToTop from "@/presentation/components/ui/ScrollToTop";
 import { Card } from "@/presentation/components/ui/Card";
 import { Tag } from "@/presentation/components/ui/Tag";
 import { Eyebrow, RedDot } from "@/presentation/components/ui/Eyebrow";
+import LocalizedText from "@/presentation/localization/LocalizedText";
 import { projects } from "@/infrastructure/content/projects.data";
 import { mylinks } from "@/config/site";
 
@@ -18,13 +19,15 @@ export default function ProjectsPage() {
 
           <div className="mt-6 flex flex-wrap items-end justify-between gap-4">
             <div>
-              <Eyebrow>projects</Eyebrow>
+              <Eyebrow>
+                <LocalizedText message="projects" />
+              </Eyebrow>
               <h1 className="font-display text-3xl font-semibold tracking-tight text-ink dark:text-cloud sm:text-4xl">
-                My Projects &amp; Open Source Work<RedDot />
+                <LocalizedText message="allProjects" />
+                <RedDot />
               </h1>
               <p className="mt-3 max-w-2xl text-sm leading-relaxed text-ink-soft dark:text-cloud-soft">
-                Every shipped app, revived portal, and long-running side project —
-                from client work to apps I still maintain for fun, years later.
+                <LocalizedText message="projectIntro" />
               </p>
             </div>
             <a
@@ -34,7 +37,7 @@ export default function ProjectsPage() {
               className="inline-flex shrink-0 items-center gap-2 rounded-full border border-ink/15 dark:border-cloud/15 px-5 py-2.5 font-mono text-sm text-ink dark:text-cloud transition-colors hover:border-brand hover:text-brand"
             >
               <Github size={16} />
-              GitHub Profile
+              <LocalizedText message="githubProfile" />
             </a>
           </div>
 

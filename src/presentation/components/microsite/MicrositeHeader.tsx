@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 
 import ThemeToggle from "@/presentation/theme/ThemeToggle";
+import LanguageSwitcher from "@/presentation/localization/LanguageSwitcher";
 import { useDevice } from "@/presentation/hooks/useDevice";
 import type { AppInfo } from "@/domain/entities/app-entity";
 
@@ -49,6 +50,7 @@ export default function MicrositeHeader({
         </span>
 
         <div className="flex items-center gap-2 sm:gap-3">
+          <LanguageSwitcher />
           <ThemeToggle />
         </div>
       </div>

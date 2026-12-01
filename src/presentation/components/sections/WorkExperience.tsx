@@ -1,6 +1,7 @@
 import { Card } from "@/presentation/components/ui/Card";
 import { Tag } from "@/presentation/components/ui/Tag";
 import { Eyebrow, RedDot } from "@/presentation/components/ui/Eyebrow";
+import LocalizedText from "@/presentation/localization/LocalizedText";
 import {
   experience,
   earlierExperience,
@@ -11,9 +12,12 @@ export default function WorkExperience() {
 
   return (
     <section id="work" className="container-page py-5 sm:py-5">
-      <Eyebrow>work</Eyebrow>
+      <Eyebrow>
+        <LocalizedText message="work" />
+      </Eyebrow>
       <h2 className="mb-4 font-display text-3xl font-semibold tracking-tight text-ink dark:text-cloud sm:text-4xl">
-        Siro At Work<RedDot />
+        <LocalizedText message="siroAtWork" />
+        <RedDot />
       </h2>
 
       <div className="grid grid-cols-1 gap-3 md:grid-cols-3 md:grid-rows-2">

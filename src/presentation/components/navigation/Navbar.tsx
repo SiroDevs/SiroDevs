@@ -2,21 +2,23 @@
 
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
+import LanguageSwitcher from "@/presentation/localization/LanguageSwitcher";
+import { useLocale } from "@/presentation/localization/LocaleProvider";
 import ThemeToggle from "@/presentation/theme/ThemeToggle";
 import { mylinks } from "@/config/site";
 
-const links = [
-  { href: "/#about", label: "About Me" },
-  { href: "/projects", label: "My Projects" },
-  { href: "/songlib", label: "SongLib" },
-  { href: "/swahilib", label: "SwahiLib" },
-  { href: mylinks.techblog, label: "Tech Blog" },
-  { href: mylinks.socialblog, label: "Social Blog" },
-];
-
 export default function Navbar() {
+  const { translate } = useLocale();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const links = [
+    { href: "/#about", label: translate("aboutMe") },
+    { href: "/projects", label: translate("myProjects") },
+    { href: "/songlib", label: "SongLib" },
+    { href: "/swahilib", label: "SwahiLib" },
+    { href: mylinks.techblog, label: translate("techBlog") },
+    { href: mylinks.socialblog, label: translate("socialBlog") },
+  ];
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -55,8 +57,9 @@ export default function Navbar() {
             href="/#contact"
             className="rounded-full bg-brand px-5 py-2 font-mono text-sm font-medium text-white transition-transform hover:scale-[1.03] active:scale-[0.98]"
           >
-            Contact Me
+            {translate("contactMe")}
           </a>
+          <LanguageSwitcher />
           <ThemeToggle />
         </div>
 
@@ -64,7 +67,7 @@ export default function Navbar() {
           <ThemeToggle />
           <button
             type="button"
-            aria-label={open ? "Close menu" : "Open menu"}
+            aria-label={open ? translate("closeMenu") : translate("openMenu")}
             onClick={() => setOpen((v) => !v)}
             className="text-ink dark:text-cloud"
           >
@@ -91,8 +94,11 @@ export default function Navbar() {
               onClick={() => setOpen(false)}
               className="mt-2 rounded-full bg-brand px-5 py-3 text-center font-mono text-sm font-medium text-white"
             >
-              Contact Me
+              {translate("contactMe")}
             </a>
+            <div className="mt-2 px-2">
+              <LanguageSwitcher />
+            </div>
           </div>
         </div>
       )}
