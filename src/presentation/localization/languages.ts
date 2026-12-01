@@ -30,3 +30,22 @@ export function getLanguage(locale: LocaleCode): Language {
 export function isLocaleCode(value: string | null): value is LocaleCode {
   return languages.some((language) => language.code === value);
 }
+
+// Selects the first browser language supported by the site.
+export function detectSupportedLocale(languageTags: readonly string[]): LocaleCode {
+  for (const languageTag of languageTags) {
+    const normalizedTag = languageTag.replace("_", "-").toLowerCase();
+    const exactMatch = languages.find(
+      (language) => language.htmlLang.toLowerCase() === normalizedTag,
+    );
+    if (exactMatch) return exactMatch.code;
+
+    const baseLanguage = normalizedTag.split("-")[0];
+    const baseMatch = languages.find(
+      (language) => language.htmlLang.split("-")[0] === baseLanguage,
+    );
+    if (baseMatch) return baseMatch.code;
+  }
+
+  return defaultLocale;
+}

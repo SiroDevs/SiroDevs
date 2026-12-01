@@ -8,6 +8,8 @@ import ProjectSteps from "@/presentation/components/projects/ProjectSteps";
 import { flutterPainterContent } from "@/infrastructure/content/flutterpainter/en";
 import { flutterPainterHowItWorksContent } from "@/infrastructure/content/flutterpainter/how-it-works";
 
+export const dynamic = "force-dynamic";
+
 const pageTitle = "How FlutterPainter Works | SiroDevs";
 const pageDescription =
   "Learn how to draw and organize artwork, create a 3D object from shapes, and export a FlutterPainter Dart painter.";

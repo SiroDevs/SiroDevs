@@ -8,6 +8,8 @@ import ProjectScreenshotGallery from "@/presentation/components/projects/Project
 import { flutterPainterContent } from "@/infrastructure/content/flutterpainter/en";
 import { SiFlutter } from "react-icons/si";
 
+export const dynamic = "force-dynamic";
+
 export default function FlutterPainterPage() {
   const content = flutterPainterContent;
 

@@ -1,7 +1,12 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
-import { defaultLocale, getLanguage, isLocaleCode } from "./languages";
+import {
+  defaultLocale,
+  detectSupportedLocale,
+  getLanguage,
+  isLocaleCode,
+} from "./languages";
 import { messages } from "./messages";
 import type { LocaleCode, TranslationKey } from "./types";
 
@@ -28,7 +33,10 @@ export default function LocaleProvider({ children }: { children: React.ReactNode
     const savedLocale = window.localStorage.getItem(LOCALE_STORAGE_KEY);
     if (isLocaleCode(savedLocale)) {
       setCurrentLocale(savedLocale);
+      return;
     }
+
+    setCurrentLocale(detectSupportedLocale(navigator.languages));
   }, []);
 
   useEffect(() => {

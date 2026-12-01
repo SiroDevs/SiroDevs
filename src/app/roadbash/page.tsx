@@ -5,6 +5,8 @@ import ProjectLandingShell from "@/presentation/components/projects/ProjectLandi
 import ProjectScreenshotGallery from "@/presentation/components/projects/ProjectScreenshotGallery";
 import { roadbashContent } from "@/infrastructure/content/roadbash/en";
 
+export const dynamic = "force-dynamic";
+
 export default function RoadBashPage() {
   const content = roadbashContent;
 
