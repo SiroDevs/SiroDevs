@@ -1,3 +1,5 @@
+"use client";
+
 import Link from "next/link";
 import { ArrowUpRight, FolderGit2 } from "lucide-react";
 import { Card } from "@/presentation/components/ui/Card";
@@ -5,10 +7,24 @@ import { Tag } from "@/presentation/components/ui/Tag";
 import { Eyebrow, RedDot } from "@/presentation/components/ui/Eyebrow";
 import LocalizedText from "@/presentation/localization/LocalizedText";
 import { featuredProjects } from "@/infrastructure/content/projects.data";
+import { useTranslatedValues } from "@/presentation/localization/useTranslatedValues";
 
 export default function Projects() {
+  const sourceProjectCopy = featuredProjects.flatMap((project) => [
+    project.description,
+    project.linkLabel,
+  ]);
+  const { values: translatedProjectCopy, isLoading } = useTranslatedValues(
+    sourceProjectCopy,
+  );
+  const localizedProjects = featuredProjects.map((project, index) => ({
+    ...project,
+    description: translatedProjectCopy[index * 2],
+    linkLabel: translatedProjectCopy[index * 2 + 1],
+  }));
+
   return (
-    <section id="projects" className="container-page py-5 sm:py-10">
+    <section id="projects" className="container-page py-5 sm:py-10" aria-busy={isLoading}>
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <Eyebrow>
@@ -22,7 +38,7 @@ export default function Projects() {
       </div>
 
       <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">
-        {featuredProjects.map((p) => {
+        {localizedProjects.map((p) => {
           const isInternal = p.href.startsWith("/");
           return (
             <Card
@@ -47,7 +63,7 @@ export default function Projects() {
                 </p>
               )}
               <p className="mt-4 flex-1 text-sm leading-relaxed text-ink-soft dark:text-cloud-soft">
-                {p.description}
+                {isLoading ? <span className="skeleton-shimmer block h-20 w-full" /> : p.description}
               </p>
               <div className="mt-5 flex flex-wrap items-center gap-2">
                 {p.tags.map((t) => (
@@ -55,7 +71,7 @@ export default function Projects() {
                 ))}
               </div>
               <span className="mt-4 font-mono text-xs text-brand">
-                {p.linkLabel} {isInternal ? "→" : "↗"}
+                {isLoading ? <span className="skeleton-shimmer block h-4 w-32" /> : p.linkLabel} {isInternal ? "→" : "↗"}
               </span>
             </Card>
           );

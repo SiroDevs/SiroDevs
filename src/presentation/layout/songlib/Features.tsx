@@ -9,8 +9,18 @@ import type { SongLibBook } from "@/domain/entities/app-entity";
 import { fetchBooks } from "@/infrastructure/songlib/songlib-api";
 import FeaturesGrid from "@/presentation/components/microsite/FeaturesGrid";
 import BookCard, { BookCardSkeleton } from "@/presentation/layout/songlib/BookCard";
+import { useTranslatedValues } from "@/presentation/localization/useTranslatedValues";
+
+const SONG_LIBRARY_COPY = [
+  "Song Library",
+  "Songbooks in Your Pocket",
+  "A growing hymnal library, synced and ready offline.",
+];
 
 export default function Features() {
+  const { values: translatedCopy, isLoading: isCopyLoading } = useTranslatedValues(
+    SONG_LIBRARY_COPY,
+  );
   const [books, setBooks] = useState<SongLibBook[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
@@ -42,14 +52,16 @@ export default function Features() {
   }, []);
 
   return (
-    <section className="py-14 sm:py-20">
+    <section className="py-14 sm:py-20" aria-busy={isCopyLoading}>
       <div className="container-page mb-6 max-w-xl">
-        <span className="eyebrow">Song Library</span>
+        <span className="eyebrow">
+          {isCopyLoading ? <span className="skeleton-shimmer block h-3 w-24" /> : translatedCopy[0]}
+        </span>
         <h2 className="mt-2 font-display text-2xl font-semibold tracking-tight text-ink dark:text-cloud sm:text-3xl">
-          Songbooks in Your Pocket
+          {isCopyLoading ? <span className="skeleton-shimmer block h-8 w-64" /> : translatedCopy[1]}
         </h2>
         <p className="mt-2 text-sm text-ink-soft dark:text-cloud-soft sm:text-base">
-          A growing hymnal library, synced and ready offline.
+          {isCopyLoading ? <span className="skeleton-shimmer block h-5 w-full" /> : translatedCopy[2]}
         </p>
       </div>
 

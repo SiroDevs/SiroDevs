@@ -1,10 +1,20 @@
+"use client";
+
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import LocalizedText from "@/presentation/localization/LocalizedText";
+import { useTranslatedValues } from "@/presentation/localization/useTranslatedValues";
+
+const HERO_INTRODUCTION =
+  "A software development engineer based in Nairobi with many years of manifesting ideas into apps, spanning Flutter, Android, iOS, and frontend. I took Britam's Financial Advisor app from the ground up to the App Store and Play Store, reducing client onboarding to a paperless, three-minute experience.";
 
 export default function Hero() {
+  const { values: translatedCopy, isLoading } = useTranslatedValues([
+    HERO_INTRODUCTION,
+  ]);
+
   return (
-    <section id="top" className="container-page py-5 sm:py-10">
+    <section id="top" className="container-page py-5 sm:py-10" aria-busy={isLoading}>
       <div className="grid grid-cols-1 items-center gap-12 md:grid-cols-[1.15fr_0.85fr] md:gap-8">
         <div className="animate-rise">
           <p className="eyebrow mb-5">
@@ -22,11 +32,7 @@ export default function Hero() {
           </h1>
 
           <p className="mt-2 max-w-lg text-lg leading-relaxed text-ink-soft dark:text-cloud-soft">
-            A software development engineer based in Nairobi with many years of
-            manifesting ideas into apps, spanning Flutter, Android, iOS, and
-            Frontend. I took Britam&apos;s Financial Advisor app from the ground
-            up to the App Store and Play Store, reducing client onboarding to a
-            paperless, three-minute experience.
+            {isLoading ? <span className="skeleton-shimmer block h-32 w-full" /> : translatedCopy[0]}
           </p>
 
           <div className="mt-5 flex flex-wrap items-center gap-4">

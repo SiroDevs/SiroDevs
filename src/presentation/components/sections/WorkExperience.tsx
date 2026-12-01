@@ -1,3 +1,5 @@
+"use client";
+
 import { Card } from "@/presentation/components/ui/Card";
 import { Tag } from "@/presentation/components/ui/Tag";
 import { Eyebrow, RedDot } from "@/presentation/components/ui/Eyebrow";
@@ -6,12 +8,31 @@ import {
   experience,
   earlierExperience,
 } from "@/infrastructure/content/experience.data";
+import { useTranslatedValues } from "@/presentation/localization/useTranslatedValues";
+
+const EXPERIENCE_COPY = [
+  ...experience.flatMap((item) => [item.title, item.duration, ...item.bullets]),
+  ...earlierExperience.flatMap((item) => [item.title, ...item.bullets]),
+];
 
 export default function WorkExperience() {
-  const [featured, pondus, adanian, growMobile] = experience;
+  const { values: translatedCopy, isLoading } = useTranslatedValues(EXPERIENCE_COPY);
+  let copyIndex = 0;
+  const localizedExperience = experience.map((item) => {
+    const title = translatedCopy[copyIndex++];
+    const duration = translatedCopy[copyIndex++];
+    const bullets = item.bullets.map(() => translatedCopy[copyIndex++]);
+    return { ...item, title, duration, bullets };
+  });
+  const localizedEarlierExperience = earlierExperience.map((item) => {
+    const title = translatedCopy[copyIndex++];
+    const bullets = item.bullets.map(() => translatedCopy[copyIndex++]);
+    return { ...item, title, bullets };
+  });
+  const [featured, pondus, adanian, growMobile] = localizedExperience;
 
   return (
-    <section id="work" className="container-page py-5 sm:py-5">
+    <section id="work" className="container-page py-5 sm:py-5" aria-busy={isLoading}>
       <Eyebrow>
         <LocalizedText message="work" />
       </Eyebrow>
@@ -111,7 +132,7 @@ export default function WorkExperience() {
 
         <Card className="flex flex-col p-4 md:col-start-3 md:row-start-2">
           <ul className="space-y-2.5">
-            {earlierExperience.map((e) => (
+            {localizedEarlierExperience.map((e) => (
               <li key={e.company}>
                 <p className="font-display text-xs font-semibold text-ink dark:text-cloud">
                   {e.company}

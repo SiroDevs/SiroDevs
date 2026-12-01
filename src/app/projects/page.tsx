@@ -1,3 +1,5 @@
+"use client";
+
 import Link from "next/link";
 import { ArrowUpRight, Github } from "lucide-react";
 import Navbar from "@/presentation/components/navigation/Navbar";
@@ -9,13 +11,27 @@ import { Eyebrow, RedDot } from "@/presentation/components/ui/Eyebrow";
 import LocalizedText from "@/presentation/localization/LocalizedText";
 import { projects } from "@/infrastructure/content/projects.data";
 import { mylinks } from "@/config/site";
+import { useTranslatedValues } from "@/presentation/localization/useTranslatedValues";
 
 export default function ProjectsPage() {
+  const sourceProjectCopy = projects.flatMap((project) => [
+    project.description,
+    project.linkLabel,
+  ]);
+  const { values: translatedProjectCopy, isLoading } = useTranslatedValues(
+    sourceProjectCopy,
+  );
+  const localizedProjects = projects.map((project, index) => ({
+    ...project,
+    description: translatedProjectCopy[index * 2],
+    linkLabel: translatedProjectCopy[index * 2 + 1],
+  }));
+
   return (
     <>
       <Navbar />
       <main>
-        <section className="container-page py-5 sm:py-5">
+        <section className="container-page py-5 sm:py-5" aria-busy={isLoading}>
 
           <div className="mt-6 flex flex-wrap items-end justify-between gap-4">
             <div>
@@ -42,7 +58,7 @@ export default function ProjectsPage() {
           </div>
 
           <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {projects.map((p) => {
+            {localizedProjects.map((p) => {
               const isInternal = p.href.startsWith("/");
               return (
                 <Card
@@ -67,7 +83,7 @@ export default function ProjectsPage() {
                     </p>
                   )}
                   <p className="mt-4 flex-1 text-sm leading-relaxed text-ink-soft dark:text-cloud-soft">
-                    {p.description}
+                    {isLoading ? <span className="skeleton-shimmer block h-20 w-full" /> : p.description}
                   </p>
                   <div className="mt-5 flex flex-wrap items-center gap-2">
                     {p.tags.map((t) => (
@@ -75,7 +91,7 @@ export default function ProjectsPage() {
                     ))}
                   </div>
                   <span className="mt-4 font-mono text-xs text-brand">
-                    {p.linkLabel} {isInternal ? "→" : "↗"}
+                    {isLoading ? <span className="skeleton-shimmer block h-4 w-32" /> : p.linkLabel} {isInternal ? "→" : "↗"}
                   </span>
                 </Card>
               );

@@ -7,6 +7,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import type { AppInfo } from "@/domain/entities/app-entity";
 import { formatMessage } from "@/presentation/localization/format";
 import { useLocale } from "@/presentation/localization/LocaleProvider";
+import { useTranslatedValues } from "@/presentation/localization/useTranslatedValues";
 import { useDevice } from "@/presentation/hooks/useDevice";
 import { detectDevice, getStoreVisibility } from "@/presentation/lib/device";
 
@@ -34,15 +35,21 @@ export default function HeroSection({
   rotateIntervalMs = 2800,
 }: HeroSectionProps) {
   const { translate } = useLocale();
+  const { values: translatedCopy, isLoading } = useTranslatedValues([
+    info.tagline,
+    ...texts,
+  ]);
+  const localizedTagline = translatedCopy[0];
+  const localizedTexts = translatedCopy.slice(1);
   const [index, setIndex] = useState(0);
   const device = useDevice();
 
   useEffect(() => {
     const interval = setInterval(() => {
-      setIndex((prev) => (prev + 1) % texts.length);
+      setIndex((prev) => (prev + 1) % localizedTexts.length);
     }, rotateIntervalMs);
     return () => clearInterval(interval);
-  }, [texts.length, rotateIntervalMs]);
+  }, [localizedTexts.length, rotateIntervalMs]);
   const storeVisibility = useMemo(() => {
     if (typeof window === "undefined") return "all" as const;
     return getStoreVisibility(detectDevice(), iosUrl);
@@ -53,7 +60,7 @@ export default function HeroSection({
     (storeVisibility === "ios" || storeVisibility === "all") && !!iosUrl;
 
   return (
-    <section className="relative overflow-hidden">
+    <section className="relative overflow-hidden" aria-busy={isLoading}>
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
@@ -93,19 +100,19 @@ export default function HeroSection({
             {info.appName}
           </h1>
           <h3 className="max-w-xl text-xl font-semibold leading-tight tracking-tight text-ink/70 dark:text-cloud/70 sm:text-2xl">
-            {info.tagline}
+            {isLoading ? <span className="skeleton-shimmer block h-7 w-48" /> : localizedTagline}
           </h3>
           <div className="relative mt-4 h-6 w-full max-w-md overflow-hidden text-base font-medium text-ink-soft dark:text-cloud-soft sm:text-lg">
             <AnimatePresence mode="wait">
               <motion.p
-                key={texts[index]}
+                key={localizedTexts[index]}
                 initial={{ opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -14 }}
                 transition={{ duration: 0.35, ease: "easeOut" }}
                 className="absolute inset-x-0 lg:inset-x-auto"
               >
-                {texts[index]}
+                {isLoading ? <span className="skeleton-shimmer block h-5 w-64" /> : localizedTexts[index]}
               </motion.p>
             </AnimatePresence>
           </div>

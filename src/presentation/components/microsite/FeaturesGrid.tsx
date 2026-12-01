@@ -32,6 +32,7 @@ import {
 
 import GlowCard from "@/presentation/components/microsite/GlowCard";
 import type { AppFeature } from "@/domain/entities/app-entity";
+import { useTranslatedValues } from "@/presentation/localization/useTranslatedValues";
 
 const ICONS: Record<string, LucideIcon> = {
   search: Search,
@@ -82,33 +83,58 @@ export default function FeaturesGrid({
   title,
   subtitle,
 }: FeaturesGridProps) {
+  const featureCopy = features.flatMap((feature) => [
+    feature.title,
+    feature.description,
+  ]);
+  const headingCopy = [eyebrow ?? "", title ?? "", subtitle ?? ""];
+  const { values: translatedCopy, isLoading } = useTranslatedValues([
+    ...featureCopy,
+    ...headingCopy,
+  ]);
+  const headingIndex = featureCopy.length;
+  const localizedFeatures = features.map((feature, index) => ({
+    ...feature,
+    title: translatedCopy[index * 2],
+    description: translatedCopy[index * 2 + 1],
+  }));
+  const localizedEyebrow = eyebrow ? translatedCopy[headingIndex] : undefined;
+  const localizedTitle = title ? translatedCopy[headingIndex + 1] : undefined;
+  const localizedSubtitle = subtitle
+    ? translatedCopy[headingIndex + 2]
+    : undefined;
+
   return (
-    <section className="container-page py-14 sm:py-20">
+    <section className="container-page py-14 sm:py-20" aria-busy={isLoading}>
       {(eyebrow || title || subtitle) && (
         <div className="mb-8 max-w-xl sm:mb-10">
-          {eyebrow && <span className="eyebrow">{eyebrow}</span>}
+          {eyebrow && (
+            <span className="eyebrow">
+              {isLoading ? <span className="skeleton-shimmer block h-3 w-24" /> : localizedEyebrow}
+            </span>
+          )}
           {title && (
             <h2 className="mt-2 font-display text-2xl font-semibold tracking-tight text-ink dark:text-cloud sm:text-3xl">
-              {title}
+              {isLoading ? <span className="skeleton-shimmer block h-8 w-64" /> : localizedTitle}
             </h2>
           )}
           {subtitle && (
             <p className="mt-2 text-sm text-ink-soft dark:text-cloud-soft sm:text-base">
-              {subtitle}
+              {isLoading ? <span className="skeleton-shimmer block h-5 w-full" /> : localizedSubtitle}
             </p>
           )}
         </div>
       )}
 
       <div className="-mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-2 sm:mx-0 sm:grid sm:snap-none sm:grid-cols-2 sm:gap-4 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3">
-        {features.map((feature, i) => {
+        {localizedFeatures.map((feature, index) => {
           const Icon = resolveIcon(feature.icon);
           return (
             <motion.div
               key={feature.id}
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, delay: (i % 3) * 0.06 }}
+              transition={{ duration: 0.4, delay: (index % 3) * 0.06 }}
               className="w-[76%] shrink-0 snap-start sm:w-auto"
             >
               <GlowCard
@@ -128,11 +154,11 @@ export default function FeaturesGrid({
                       />
                     </div>
                     <p className="text-sm font-semibold leading-snug sm:text-[0.95rem]">
-                      {feature.title}
+                      {isLoading ? <span className="skeleton-shimmer block h-4 w-28" /> : feature.title}
                     </p>
                   </div>
                   <p className="text-[0.83rem] leading-relaxed opacity-80 sm:text-sm">
-                    {feature.description}
+                    {isLoading ? <span className="skeleton-shimmer block h-10 w-full" /> : feature.description}
                   </p>
                 </div>
               </GlowCard>
