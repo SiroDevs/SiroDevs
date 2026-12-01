@@ -34,7 +34,7 @@ export const europeanMessages = {
     sourceCode: "Quellcode auf GitHub", builtBy: "Erstellt von", availableOn: "Verfügbar für", getAppToday: "{appName} noch heute holen", freeOffline: "Kostenlos herunterzuladen und offline nutzbar.", appPreview: "{appName} auf einem Smartphone-Bildschirm",
   },
   fr: {
-    aboutMe: "À propos de moi", myProjects: "Mes projets", techBlog: "Blog technique",
+    aboutMe: "À propos de moi", myProjects: "Mes projets", techBlog: "Blog tech",
     socialBlog: "Blog social", contactMe: "Me contacter", openMenu: "Ouvrir le menu",
     closeMenu: "Fermer le menu", selectLanguage: "Choisir la langue", switchToLight: "Passer au mode clair",
     switchToDark: "Passer au mode sombre", scrollToTop: "Retourner en haut", whoAmI: "Qui suis-je",

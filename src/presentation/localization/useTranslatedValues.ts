@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { contentTranslations } from "./content";
 import { useLocale } from "./LocaleProvider";
 
 interface TranslationResponse {
@@ -16,6 +17,7 @@ interface TranslatedValues {
 export function useTranslatedValues(sourceValues: string[]): TranslatedValues {
   const { locale } = useLocale();
   const serializedValues = JSON.stringify(sourceValues);
+  const localTranslations = contentTranslations[locale];
   const cacheKey = useMemo(
     () => `sirodevs.translation.${locale}.${serializedValues}`,
     [locale, serializedValues],
@@ -24,9 +26,21 @@ export function useTranslatedValues(sourceValues: string[]): TranslatedValues {
   const [isLoading, setIsLoading] = useState(locale !== "en");
 
   useEffect(() => {
-    const valuesToTranslate = JSON.parse(serializedValues) as string[];
+    const sourceCopy = JSON.parse(serializedValues) as string[];
+    const localCopy = sourceCopy.map(
+      (value) => localTranslations?.[value] ?? value,
+    );
+    const untranslatedIndexes = sourceCopy
+      .map((value, index) => (localTranslations?.[value] ? -1 : index))
+      .filter((index) => index >= 0);
     if (locale === "en") {
-      setValues(valuesToTranslate);
+      setValues(sourceCopy);
+      setIsLoading(false);
+      return;
+    }
+
+    if (untranslatedIndexes.length === 0) {
+      setValues(localCopy);
       setIsLoading(false);
       return;
     }
@@ -43,7 +57,10 @@ export function useTranslatedValues(sourceValues: string[]): TranslatedValues {
     fetch("/api/translate", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ locale, texts: valuesToTranslate }),
+      body: JSON.stringify({
+        locale,
+        texts: untranslatedIndexes.map((index) => sourceCopy[index]),
+      }),
       signal: controller.signal,
     })
       .then(async (response) => {
@@ -57,11 +74,19 @@ export function useTranslatedValues(sourceValues: string[]): TranslatedValues {
         ) {
           throw new Error("Translation response was invalid");
         }
-        const translatedValues = response.translations as string[];
+        const translatedValues = untranslatedIndexes.reduce(
+          (mergedCopy, sourceIndex, translationIndex) => {
+            mergedCopy[sourceIndex] = (response.translations as string[])[
+              translationIndex
+            ];
+            return mergedCopy;
+          },
+          [...localCopy],
+        );
         window.sessionStorage.setItem(cacheKey, JSON.stringify(translatedValues));
         setValues(translatedValues);
       })
-      .catch(() => setValues(valuesToTranslate))
+      .catch(() => setValues(localCopy))
       .finally(() => setIsLoading(false));
 
     return () => controller.abort();
