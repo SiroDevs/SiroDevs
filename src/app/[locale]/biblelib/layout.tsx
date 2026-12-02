@@ -59,6 +59,7 @@ export default function BibleLibLayout({
     <MicrositeShell
       info={info}
       androidUrl={AppUrls.android}
+      iosUrl={AppUrls.ios}
       githubUrl={AppUrls.github}
       showFork={theme.showFork}
       ctaGradient={theme.ctaGradient}
