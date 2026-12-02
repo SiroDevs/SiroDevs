@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { contentTranslations } from "./content";
+import { contentTranslations, type ContentKey } from "./content";
 import { useLocale } from "./LocaleProvider";
 
 interface TranslationResponse {
@@ -13,25 +13,41 @@ interface TranslatedValues {
   isLoading: boolean;
 }
 
+export interface ContentEntry {
+  key?: ContentKey;
+  source: string;
+}
+
+type TranslationInput = ContentEntry[] | string[];
+
+// Normalizes legacy source strings and ID-based entries for translation.
+function normalizeEntries(input: TranslationInput): ContentEntry[] {
+  return input.map((item) =>
+    typeof item === "string" ? { source: item } : item,
+  );
+}
+
 // Loads and caches a group of public content translations for the active locale.
-export function useTranslatedValues(sourceValues: string[]): TranslatedValues {
+export function useTranslatedValues(input: TranslationInput): TranslatedValues {
   const { locale } = useLocale();
-  const serializedValues = JSON.stringify(sourceValues);
+  const entries = normalizeEntries(input);
+  const serializedValues = JSON.stringify(entries);
   const localTranslations = contentTranslations[locale];
   const cacheKey = useMemo(
     () => `sirodevs.translation.${locale}.${serializedValues}`,
     [locale, serializedValues],
   );
-  const [values, setValues] = useState(sourceValues);
+  const [values, setValues] = useState(entries.map((entry) => entry.source));
   const [isLoading, setIsLoading] = useState(locale !== "en");
 
   useEffect(() => {
-    const sourceCopy = JSON.parse(serializedValues) as string[];
-    const localCopy = sourceCopy.map(
-      (value) => localTranslations?.[value] ?? value,
+    const sourceEntries = JSON.parse(serializedValues) as ContentEntry[];
+    const sourceCopy = sourceEntries.map((entry) => entry.source);
+    const localCopy = sourceEntries.map(
+      (entry) => (entry.key ? localTranslations?.[entry.key] : undefined) ?? entry.source,
     );
-    const untranslatedIndexes = sourceCopy
-      .map((value, index) => (localTranslations?.[value] ? -1 : index))
+    const untranslatedIndexes = sourceEntries
+      .map((entry, index) => (entry.key && localTranslations?.[entry.key] ? -1 : index))
       .filter((index) => index >= 0);
     if (locale === "en") {
       setValues(sourceCopy);
