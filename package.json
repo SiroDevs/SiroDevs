@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "i18n:translate": "node scripts/i18n-translate.mjs"
   },
   "dependencies": {
     "framer-motion": "^12.4.7",
