@@ -1,16 +1,15 @@
 "use client";
 
 import { Eyebrow, RedDot } from "@/presentation/components/ui/Eyebrow";
-import { contentKeys } from "@/presentation/localization/content";
 import LocalizedText from "@/presentation/localization/LocalizedText";
 import { useTranslatedValues } from "@/presentation/localization/useTranslatedValues";
 
 const ABOUT_PARAGRAPHS = [
-  { key: contentKeys.aboutExperience, source: "I'm a software development engineer with over 7 years of experience shipping production software across native Android (Kotlin), native iOS (Swift), Flutter, and React, end-to-end, from backend to mobile to web." },
-  { key: contentKeys.aboutBritam, source: "At Britam, I took the Financial Advisor app from the concept it was to a live release on both the App Store and Play Store, then helped build the admin portal underwriters use to review policy apps alongside it. I led sprint planning and feature prioritization directly with business teams, so I'm as comfortable translating a stakeholder's goal into a technical plan as I am writing the code for it. Before that, I've shipped micro-transaction platforms across four African countries, revived stalled portals under tight deadlines, and kept two personal apps, a Swahili dictionary and a church hymn book, alive and evolving for years because people still use them." },
-  { key: contentKeys.aboutMobile, source: "If you're looking for someone to manifest your app idea, or save your sinking ship, I am your guy. I build high-quality mobile apps with Flutter, Kotlin on Android, or Swift on iOS." },
-  { key: contentKeys.aboutWeb, source: "For modern web apps or front-end development, I deliver fast, scalable solutions with Next.js, backed by Supabase for backend services. When a full-stack solution is needed, Laravel is my framework of choice for building secure, reliable, and maintainable apps." },
-  { key: contentKeys.aboutClosing, source: "Whether you're starting from scratch, adding new features, or fixing an existing codebase, I can help turn your vision into a polished, production-ready product." },
+  { key: "home.about.experience", source: "I'm a software development engineer with over 7 years of experience shipping production software across native Android (Kotlin), native iOS (Swift), Flutter, and React, end-to-end, from backend to mobile to web." },
+  { key: "home.about.britam", source: "At Britam, I took the Financial Advisor app from the concept it was to a live release on both the App Store and Play Store, then helped build the admin portal underwriters use to review policy apps alongside it. I led sprint planning and feature prioritization directly with business teams, so I'm as comfortable translating a stakeholder's goal into a technical plan as I am writing the code for it. Before that, I've shipped micro-transaction platforms across four African countries, revived stalled portals under tight deadlines, and kept two personal apps, a Swahili dictionary and a church hymn book, alive and evolving for years because people still use them." },
+  { key: "home.about.mobile", source: "If you're looking for someone to manifest your app idea, or save your sinking ship, I am your guy. I build high-quality mobile apps with Flutter, Kotlin on Android, or Swift on iOS." },
+  { key: "home.about.web", source: "For modern web apps or front-end development, I deliver fast, scalable solutions with Next.js, backed by Supabase for backend services. When a full-stack solution is needed, Laravel is my framework of choice for building secure, reliable, and maintainable apps." },
+  { key: "home.about.closing", source: "Whether you're starting from scratch, adding new features, or fixing an existing codebase, I can help turn your vision into a polished, production-ready product." },
 ];
 
 export default function About() {

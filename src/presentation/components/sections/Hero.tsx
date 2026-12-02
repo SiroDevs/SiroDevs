@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
-import { contentKeys } from "@/presentation/localization/content";
 import LocalizedText from "@/presentation/localization/LocalizedText";
 import { useTranslatedValues } from "@/presentation/localization/useTranslatedValues";
 
@@ -11,7 +10,7 @@ const HERO_INTRODUCTION =
 
 export default function Hero() {
   const { values: translatedCopy, isLoading } = useTranslatedValues([
-    { key: contentKeys.heroIntroduction, source: HERO_INTRODUCTION },
+    { key: "home.hero.introduction", source: HERO_INTRODUCTION },
   ]);
 
   return (

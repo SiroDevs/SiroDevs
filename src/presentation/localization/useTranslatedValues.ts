@@ -1,7 +1,5 @@
 "use client";
 
-import { collectSources } from "./collect";
-import { contentTranslations } from "./content";
 import { useLocale } from "./LocaleProvider";
 import { sourceKey } from "./sourceKey";
 
@@ -28,20 +26,17 @@ export function createContentEntries(
 }
 
 // Resolves a group of content strings for the active locale, synchronously.
-// Order of preference: hand-written copy in content.ts, generated translation
-// (src/i18n/content/<locale>.json), then the English source.
 export function useTranslatedValues(entries: ContentEntry[]): TranslatedValues {
   const { locale, contentDictionary } = useLocale();
-  collectSources(entries);
-
   if (locale === "en") {
     return { values: entries.map((entry) => entry.source), isLoading: false };
   }
 
-  const handWritten = contentTranslations[locale];
   const values = entries.map(
     (entry) =>
-      handWritten?.[entry.key] ?? contentDictionary[sourceKey(entry.source)] ?? entry.source,
+      contentDictionary[entry.key] ??
+      contentDictionary[sourceKey(entry.source)] ??
+      entry.source,
   );
   return { values, isLoading: false };
 }
