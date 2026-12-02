@@ -1,7 +1,6 @@
 "use client";
 
 import { useLocale } from "./LocaleProvider";
-import { collectSources } from "./collect";
 import { sourceKey } from "./sourceKey";
 
 interface TranslatedValues {
@@ -29,7 +28,6 @@ export function createContentEntries(
 // Resolves a group of content strings for the active locale, synchronously.
 export function useTranslatedValues(entries: ContentEntry[]): TranslatedValues {
   const { locale, contentDictionary } = useLocale();
-  collectSources(entries);
   if (locale === "en") {
     return { values: entries.map((entry) => entry.source), isLoading: false };
   }
