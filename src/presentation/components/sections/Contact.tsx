@@ -4,10 +4,12 @@ import Image from "next/image";
 import { useState, type FormEvent } from "react";
 import { Loader2, Send, CheckCircle2, AlertCircle } from "lucide-react";
 import { Eyebrow, RedDot } from "@/presentation/components/ui/Eyebrow";
+import { useLocale } from "@/presentation/localization/LocaleProvider";
 
 type Status = "idle" | "loading" | "success" | "error";
 
 export default function Contact() {
+  const { translate } = useLocale();
   const [status, setStatus] = useState<Status>("idle");
   const [errorMsg, setErrorMsg] = useState("");
 
@@ -50,9 +52,9 @@ export default function Contact() {
 
   return (
     <section id="contact" className="container-page py-5 sm:py-5">
-      <Eyebrow>contact</Eyebrow>
+      <Eyebrow>{translate("contact")}</Eyebrow>
       <h2 className="mb-10 font-display text-3xl font-semibold tracking-tight text-ink dark:text-cloud sm:text-4xl">
-        Let&apos;s Talk
+        {translate("letsTalk")}
         <RedDot />
       </h2>
 
@@ -77,7 +79,7 @@ export default function Contact() {
                 htmlFor="name"
                 className="mb-2 block font-mono text-xs uppercase tracking-wide text-ink-faint dark:text-cloud-soft"
               >
-                Name
+                {translate("name")}
               </label>
               <input
                 id="name"
@@ -93,7 +95,7 @@ export default function Contact() {
                 htmlFor="email"
                 className="mb-2 block font-mono text-xs uppercase tracking-wide text-ink-faint dark:text-cloud-soft"
               >
-                Email
+                {translate("email")}
               </label>
               <input
                 id="email"
@@ -111,14 +113,14 @@ export default function Contact() {
               htmlFor="subject"
               className="mb-2 block font-mono text-xs uppercase tracking-wide text-ink-faint dark:text-cloud-soft"
             >
-              Subject
+              {translate("subject")}
             </label>
             <input
               id="subject"
               name="subject"
               type="text"
               required
-              placeholder="New app idea"
+              placeholder={translate("newAppIdea")}
               className={inputClasses}
             />
           </div>
@@ -128,14 +130,14 @@ export default function Contact() {
               htmlFor="message"
               className="mb-2 block font-mono text-xs uppercase tracking-wide text-ink-faint dark:text-cloud-soft"
             >
-              Message
+              {translate("message")}
             </label>
             <textarea
               id="message"
               name="message"
               required
               rows={5}
-              placeholder="Let's start a conversation, talk to me about your app idea"
+              placeholder={translate("messagePlaceholder")}
               className={`${inputClasses} resize-none`}
             />
           </div>
@@ -148,12 +150,12 @@ export default function Contact() {
             {status === "loading" ? (
               <>
                 <Loader2 size={16} className="animate-spin" />
-                Sending…
+                {translate("sending")}
               </>
             ) : (
               <>
                 <Send size={16} />
-                Send message
+                {translate("sendMessage")}
               </>
             )}
           </button>
@@ -161,7 +163,7 @@ export default function Contact() {
           {status === "success" && (
             <p className="mt-4 flex items-center gap-2 font-mono text-xs text-green-600 dark:text-green-400">
               <CheckCircle2 size={15} />
-              Message sent — I&apos;ll get back to you soon.
+              {translate("contactSuccess")}
             </p>
           )}
           {status === "error" && (

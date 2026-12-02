@@ -1,6 +1,10 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
 import { GitFork } from "lucide-react";
+import { useLocale } from "@/presentation/localization/LocaleProvider";
+import { privacyPolicyCopies } from "@/presentation/localization/policy";
 
 import type { AppInfo } from "@/domain/entities/app-entity";
 
@@ -17,6 +21,7 @@ export default function MicrositeFooter({
   githubUrl,
   showFork = true,
 }: MicrositeFooterProps) {
+  const { locale, translate, localizePath } = useLocale();
   const year = new Date().getFullYear();
 
   return (
@@ -31,14 +36,14 @@ export default function MicrositeFooter({
               className="inline-flex items-center gap-1.5 no-underline hover:text-brand hover:no-underline"
             >
               <GitFork size={14} />
-              Source code on Github
+              {translate("sourceCode")}
             </a>
           )}
           <Link
-            href={`/${info.slug}/privacy-policy`}
+            href={localizePath(`/${info.slug}/privacy-policy`)}
             className="no-underline hover:text-brand hover:no-underline"
           >
-            Privacy Policy
+            {privacyPolicyCopies[locale].title}
           </Link>
         </div>
 
@@ -51,8 +56,8 @@ export default function MicrositeFooter({
             className="h-6 w-6 rounded-md object-cover"
           />
           <p className="font-mono text-xs text-ink-faint dark:text-cloud-soft">
-            © {year} {info.appName} · Built by{" "}
-            <a href="/" className="text-ink-soft no-underline hover:text-brand hover:no-underline dark:text-cloud-soft">
+            © {year} {info.appName} · {translate("builtBy")} {" "}
+            <a href={localizePath("/")} className="text-ink-soft no-underline hover:text-brand hover:no-underline dark:text-cloud-soft">
               Siro Jackson
             </a>
           </p>

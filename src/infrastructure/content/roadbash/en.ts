@@ -1,13 +1,4 @@
-import {
-  CloudDownload,
-  Footprints,
-  Gamepad2,
-  Languages,
-  ListMusic,
-  Route,
-  Trophy,
-  Users,
-} from "lucide-react";
+import type { ProjectFeature } from "@/domain/entities/project-feature";
 
 export const roadbashContent = {
   metadata: {
@@ -57,42 +48,42 @@ export const roadbashContent = {
       "Race through bending roads, learn each track, and keep an eye on the riders around you.",
     items: [
       {
-        icon: Route,
+        icon: "route",
         title: "Five tracks, for your taste",
         description:
           "Take on The City, The Suburbs, Thika Road, Jungle or the Dirt Road.",
       },
       {
-        icon: Gamepad2,
+        icon: "gamepad",
         title: "Race with rivals",
         description:
           "Watch your race position and lap count, then see your results at the finish.",
       },
       {
-        icon: ListMusic,
+        icon: "music",
         title: "Make the bike yours",
         description:
           "Choose an engine sound and mix music and effects to suit your ride.",
       },
       {
-        icon: Users,
+        icon: "users",
         title: "Bring your rider name",
         description:
           "Create a player account, track your results, and compare times on the leaderboard.",
       },
       {
-        icon: Trophy,
+        icon: "trophy",
         title: "See the bigger race",
         description:
           "Check player and visitor stats, who is online, the activity chart, or leave a suggestion.",
       },
       {
-        icon: CloudDownload,
+        icon: "download",
         title: "Play across platforms",
         description:
           "Road Bash runs on Android, iOS, web, Windows, Linux, and macOS.",
       },
-    ],
+    ] satisfies ProjectFeature[],
   },
   controls: {
     title: "Keyboard, touch, or tilt.",
@@ -100,30 +91,30 @@ export const roadbashContent = {
       "Pick the controls that suit your device. Phones and tablets can steer by tilting.",
     items: [
       {
-        icon: Gamepad2,
+        icon: "gamepad",
         title: "Throttle and brake",
         description:
           "Press Up or W to accelerate and Down or S to brake. Touch devices use the on-screen pedals.",
       },
       {
-        icon: Route,
+        icon: "route",
         title: "Steer",
         description:
           "Use Left and Right or A and D on a keyboard, or tilt your phone like a steering wheel.",
       },
       {
-        icon: Users,
+        icon: "users",
         title: "Pause and mute",
         description:
           "Press Space or use the pause and speaker buttons during a race.",
       },
       {
-        icon: Footprints,
+        icon: "footprints",
         title: "Use on-screen arrows",
         description:
           "Turn on Use Screentouch in Controls to steer with arrows instead of tilt.",
       },
-    ],
+    ] satisfies ProjectFeature[],
   },
   closing: {
     title: "Ready to take the next lap?",

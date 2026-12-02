@@ -1,0 +1,59 @@
+import type { LocaleCode } from "../types";
+import type { PrivacyPolicyCopy } from "./types";
+
+export const europeanPrivacyPolicies = {
+  ar: {
+    backTo: "العودة إلى {appName}", title: "سياسة الخصوصية", lastUpdated: "آخر تحديث",
+    introduction: { heading: "مقدمة", body: "ندرك أهمية الخصوصية ونلتزم بحماية المعلومات الشخصية لمستخدمينا. توضح هذه السياسة كيفية جمع المعلومات واستخدامها وحمايتها عند استخدام تطبيقاتنا." },
+    collection: { heading: "جمع المعلومات واستخدامها", body: "صُمم {appName} للعمل دون جمع معلومات شخصية. لا تحتاج إلى تقديم معلومات شخصية لاستخدام التطبيق. قد يجمع معلومات تقنية غير شخصية، مثل نوع الجهاز ونظام التشغيل، لتحسين أداء التطبيق." },
+    sharing: { heading: "مشاركة المعلومات", body: "لا نشارك المعلومات الشخصية مع شركات أو منظمات أو أفراد من جهات خارجية، ولا نبيعها أو نتاجر بها أو نؤجرها. التطبيق مخصص للبالغين. إذا استخدمه قاصر، فنحن لا نجمع معلوماته الشخصية عمدًا ولا يمكننا التحكم في المعلومات التي قد يقدمها." },
+    security: { heading: "أمن البيانات", beforeLink: "نستخدم تدابير معقولة لحماية المعلومات الشخصية التي نجمعها. ومع ذلك، لا يمكننا ضمان عدم وصول أطراف غير مصرح لها إليها مطلقًا. إذا كنت تعتقد أن معلوماتك الشخصية قد تعرضت للخطر، فتواصل معنا فورًا على ", afterLink: "." },
+    changes: { heading: "تغييرات سياسة الخصوصية", body: "يجوز لنا تحديث سياسة الخصوصية هذه أو تعديلها في أي وقت دون إشعار مسبق. يرجى مراجعتها دوريًا للبقاء على اطلاع بكيفية حماية معلوماتك الشخصية." },
+    contact: { heading: "التواصل", beforeLink: "إذا كانت لديك أسئلة حول هذه السياسة أو مسائل الخصوصية في تطبيقاتنا أو خدماتنا، فتواصل معنا مباشرة أو عبر صفحة ", afterLink: " في هذا الموقع." },
+  },
+  de: {
+    backTo: "Zurück zu {appName}", title: "Datenschutzerklärung", lastUpdated: "Zuletzt aktualisiert",
+    introduction: { heading: "Einleitung", body: "Wir wissen, wie wichtig Privatsphäre ist, und verpflichten uns zum Schutz der personenbezogenen Daten unserer Nutzer. Diese Datenschutzerklärung erläutert, wie wir Informationen erfassen, verwenden und schützen, wenn Sie unsere Apps nutzen." },
+    collection: { heading: "Erfassung und Nutzung von Informationen", body: "{appName} ist so konzipiert, dass es ohne die Erfassung personenbezogener Daten funktioniert. Für die Nutzung der App müssen Sie keine personenbezogenen Daten übermitteln. Zur Verbesserung der App-Leistung können nicht personenbezogene technische Daten wie Gerätetyp und Betriebssystem erfasst werden." },
+    sharing: { heading: "Weitergabe von Informationen", body: "Wir geben personenbezogene Daten nicht an Drittunternehmen, Organisationen oder Einzelpersonen weiter und verkaufen, handeln oder vermieten sie nicht. Die App ist für Erwachsene bestimmt. Wenn Minderjährige sie nutzen, erfassen wir ihre personenbezogenen Daten nicht wissentlich und können die von ihnen übermittelten Informationen nicht kontrollieren." },
+    security: { heading: "Datensicherheit", beforeLink: "Wir treffen angemessene Maßnahmen zum Schutz der von uns erfassten personenbezogenen Daten. Dennoch können wir nicht garantieren, dass unbefugte Dritte niemals darauf zugreifen. Wenn Sie glauben, dass Ihre personenbezogenen Daten gefährdet sind, kontaktieren Sie uns umgehend unter ", afterLink: "." },
+    changes: { heading: "Änderungen der Datenschutzerklärung", body: "Wir können diese Datenschutzerklärung jederzeit ohne vorherige Ankündigung aktualisieren oder ändern. Bitte prüfen Sie sie regelmäßig, um darüber informiert zu bleiben, wie wir Ihre personenbezogenen Daten schützen." },
+    contact: { heading: "Kontakt", beforeLink: "Wenn Sie Fragen zu dieser Erklärung oder zu Datenschutzthemen in unseren Anwendungen oder Diensten haben, kontaktieren Sie uns direkt oder über die Seite ", afterLink: " auf dieser Website." },
+  },
+  fr: {
+    backTo: "Retour à {appName}", title: "Politique de confidentialité", lastUpdated: "Dernière mise à jour",
+    introduction: { heading: "Introduction", body: "Nous comprenons l’importance de la confidentialité et nous engageons à protéger les informations personnelles de nos utilisateurs. Cette politique explique comment nous recueillons, utilisons et protégeons les informations lorsque vous utilisez nos applications." },
+    collection: { heading: "Collecte et utilisation des informations", body: "{appName} est conçu pour fonctionner sans collecter d’informations personnelles. Vous n’avez pas besoin de transmettre d’informations personnelles pour utiliser l’application. Elle peut recueillir des informations techniques non personnelles, comme le type d’appareil et le système d’exploitation, afin d’améliorer ses performances." },
+    sharing: { heading: "Partage des informations", body: "Nous ne partageons pas les informations personnelles avec des entreprises, organisations ou personnes tierces et nous ne les vendons, n’échangeons ni ne louons. L’application est destinée aux adultes. Si un mineur l’utilise, nous ne recueillons pas sciemment ses informations personnelles et ne pouvons pas contrôler les informations qu’il peut soumettre." },
+    security: { heading: "Sécurité des données", beforeLink: "Nous appliquons des mesures raisonnables pour protéger les informations personnelles que nous recueillons. Toutefois, nous ne pouvons pas garantir qu’un tiers non autorisé n’y accèdera jamais. Si vous pensez que vos informations personnelles ont été compromises, contactez-nous immédiatement à ", afterLink: "." },
+    changes: { heading: "Modifications de la politique de confidentialité", body: "Nous pouvons mettre à jour ou modifier cette politique à tout moment sans préavis. Consultez-la régulièrement pour rester informé de la manière dont nous protégeons vos informations personnelles." },
+    contact: { heading: "Contact", beforeLink: "Si vous avez des questions sur cette politique ou sur la confidentialité dans nos applications ou services, contactez-nous directement ou via la page ", afterLink: " de ce site." },
+  },
+  it: {
+    backTo: "Torna a {appName}", title: "Informativa sulla privacy", lastUpdated: "Ultimo aggiornamento",
+    introduction: { heading: "Introduzione", body: "Comprendiamo l’importanza della privacy e ci impegniamo a proteggere le informazioni personali dei nostri utenti. Questa informativa spiega come raccogliamo, utilizziamo e proteggiamo le informazioni quando usi le nostre app." },
+    collection: { heading: "Raccolta e utilizzo delle informazioni", body: "{appName} è progettata per funzionare senza raccogliere informazioni personali. Non devi fornire informazioni personali per usare l’app. Può raccogliere informazioni tecniche non personali, come il tipo di dispositivo e il sistema operativo, per migliorare le prestazioni dell’app." },
+    sharing: { heading: "Condivisione delle informazioni", body: "Non condividiamo informazioni personali con aziende, organizzazioni o individui terzi e non le vendiamo, scambiamo o affittiamo. L’app è destinata agli adulti. Se viene usata da un minore, non raccogliamo consapevolmente le sue informazioni personali e non possiamo controllare le informazioni che potrebbe inviare." },
+    security: { heading: "Sicurezza dei dati", beforeLink: "Adottiamo misure ragionevoli per proteggere le informazioni personali raccolte. Tuttavia, non possiamo garantire che terzi non autorizzati non vi accedano mai. Se ritieni che le tue informazioni personali siano state compromesse, contattaci subito a ", afterLink: "." },
+    changes: { heading: "Modifiche all’informativa sulla privacy", body: "Possiamo aggiornare o modificare questa informativa in qualsiasi momento senza preavviso. Consultala periodicamente per sapere come proteggiamo le tue informazioni personali." },
+    contact: { heading: "Contatti", beforeLink: "Per domande su questa informativa o sulla privacy nelle nostre applicazioni o servizi, contattaci direttamente o tramite la pagina ", afterLink: " di questo sito." },
+  },
+  "pt-BR": {
+    backTo: "Voltar para {appName}", title: "Política de Privacidade", lastUpdated: "Última atualização",
+    introduction: { heading: "Introdução", body: "Entendemos a importância da privacidade e temos o compromisso de proteger as informações pessoais dos nossos usuários. Esta política explica como coletamos, usamos e protegemos informações quando você usa nossos aplicativos." },
+    collection: { heading: "Coleta e uso de informações", body: "O {appName} foi criado para funcionar sem coletar informações pessoais. Você não precisa enviar informações pessoais para usar o aplicativo. Ele pode coletar informações técnicas não pessoais, como tipo de dispositivo e sistema operacional, para melhorar o desempenho." },
+    sharing: { heading: "Compartilhamento de informações", body: "Não compartilhamos informações pessoais com empresas, organizações ou indivíduos terceiros, nem vendemos, negociamos ou alugamos essas informações. O aplicativo é destinado a adultos. Caso um menor o utilize, não coletamos intencionalmente suas informações pessoais e não podemos controlar informações que ele possa enviar." },
+    security: { heading: "Segurança dos dados", beforeLink: "Usamos medidas razoáveis para proteger as informações pessoais que coletamos. No entanto, não podemos garantir que terceiros não autorizados jamais terão acesso a elas. Se você acredita que suas informações pessoais foram comprometidas, entre em contato imediatamente pelo e-mail ", afterLink: "." },
+    changes: { heading: "Alterações na Política de Privacidade", body: "Podemos atualizar ou modificar esta política a qualquer momento, sem aviso prévio. Revise-a periodicamente para se manter informado sobre como protegemos suas informações pessoais." },
+    contact: { heading: "Contato", beforeLink: "Se você tiver dúvidas sobre esta política ou sobre privacidade em nossos aplicativos ou serviços, entre em contato diretamente ou pela página ", afterLink: " deste site." },
+  },
+  ru: {
+    backTo: "Вернуться к {appName}", title: "Политика конфиденциальности", lastUpdated: "Последнее обновление",
+    introduction: { heading: "Введение", body: "Мы понимаем важность конфиденциальности и стремимся защищать персональные данные наших пользователей. Эта политика объясняет, как мы собираем, используем и защищаем информацию при использовании наших приложений." },
+    collection: { heading: "Сбор и использование информации", body: "{appName} разработано для работы без сбора персональных данных. Для использования приложения не требуется предоставлять персональные данные. Для улучшения работы приложения могут собираться неперсональные технические сведения, например тип устройства и операционная система." },
+    sharing: { heading: "Передача информации", body: "Мы не передаем персональные данные сторонним компаниям, организациям или лицам и не продаем, не обмениваем и не сдаем их в аренду. Приложение предназначено для взрослых. Если им пользуется несовершеннолетний, мы сознательно не собираем его персональные данные и не можем контролировать информацию, которую он может отправить." },
+    security: { heading: "Безопасность данных", beforeLink: "Мы применяем разумные меры для защиты собираемых персональных данных. Однако мы не можем гарантировать, что неавторизованные третьи лица никогда не получат к ним доступ. Если вы считаете, что ваши персональные данные были скомпрометированы, немедленно свяжитесь с нами по адресу ", afterLink: "." },
+    changes: { heading: "Изменения политики конфиденциальности", body: "Мы можем обновлять или изменять эту политику в любое время без предварительного уведомления. Периодически просматривайте ее, чтобы знать, как мы защищаем ваши персональные данные." },
+    contact: { heading: "Контакты", beforeLink: "Если у вас есть вопросы об этой политике или о конфиденциальности в наших приложениях или сервисах, свяжитесь с нами напрямую или через страницу ", afterLink: " на этом сайте." },
+  },
+} satisfies Partial<Record<LocaleCode, PrivacyPolicyCopy>>;

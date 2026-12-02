@@ -1,26 +1,38 @@
+"use client";
+
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
-import { RedDot } from "../ui/Eyebrow";
+import LocalizedText from "@/presentation/localization/LocalizedText";
+import { useTranslatedValues } from "@/presentation/localization/useTranslatedValues";
+
+const HERO_INTRODUCTION =
+  "A software development engineer based in Nairobi with many years of manifesting ideas into apps, spanning Flutter, Android, iOS, and frontend. I took Britam's Financial Advisor app from the ground up to the App Store and Play Store, reducing client onboarding to a paperless, 3-minute experience.";
 
 export default function Hero() {
+  const { values: translatedCopy, isLoading } = useTranslatedValues([
+    { key: "home.hero.introduction", source: HERO_INTRODUCTION },
+  ]);
+
   return (
-    <section id="top" className="container-page py-5 sm:py-10">
+    <section id="top" className="container-page py-5 sm:py-10" aria-busy={isLoading}>
       <div className="grid grid-cols-1 items-center gap-12 md:grid-cols-[1.15fr_0.85fr] md:gap-8">
         <div className="animate-rise">
-          <p className="eyebrow mb-5">who am i</p>
+          <p className="eyebrow mb-5">
+            <LocalizedText message="whoAmI" />
+          </p>
           <h1 className="font-display text-[2.6rem] leading-[1.05] tracking-tight text-ink dark:text-cloud sm:text-6xl">
             <span className="text-brand">SIRO</span> Jackson,{" "}
-            <span className="text-brand">Manifesting</span> ideas{" "}
-            <br className="hidden sm:block" />
-            into <span className="text-brand">Applications</span>.
+            <span className="text-brand">
+              <LocalizedText message="manifesting" />
+            </span>{" "}
+            <LocalizedText message="ideasInto" />{" "}
+            <span className="text-brand">
+              <LocalizedText message="applications" />
+            </span>
           </h1>
 
           <p className="mt-2 max-w-lg text-lg leading-relaxed text-ink-soft dark:text-cloud-soft">
-            A software development engineer based in Nairobi with many years of
-            manifesting ideas into apps, spanning Flutter, Android, iOS, and
-            Frontend. I took Britam&apos;s Financial Advisor app from the ground
-            up to the App Store and Play Store, reducing client onboarding to a
-            paperless, three-minute experience.
+            {isLoading ? <span className="skeleton-shimmer block h-32 w-full" /> : translatedCopy[0]}
           </p>
 
           <div className="mt-5 flex flex-wrap items-center gap-4">
@@ -28,7 +40,7 @@ export default function Hero() {
               href="#contact"
               className="group inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3 font-mono text-sm font-medium text-white transition-transform hover:scale-[1.03] active:scale-[0.98]"
             >
-              Start a Conversation With Me
+              <LocalizedText message="startConversation" />
               <ArrowUpRight
                 size={16}
                 className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
@@ -38,7 +50,7 @@ export default function Hero() {
               href="#projects"
               className="font-mono text-sm text-ink-soft dark:text-cloud-soft underline decoration-ink-faint/40 dark:decoration-cloud-soft/40 underline-offset-4 transition-colors hover:text-brand hover:decoration-brand"
             >
-              See My Work
+              <LocalizedText message="seeMyWork" />
             </a>
           </div>
 
@@ -62,7 +74,8 @@ export default function Hero() {
             />
           </div>
           <div className="absolute -bottom-5 -left-5 hidden rounded-xl border border-paper-line dark:border-night-line bg-paper-raised dark:bg-night-raised px-4 py-3 font-mono text-xs shadow-lg sm:block">
-            <span className="text-brand">🥳</span> 7+ years shipping
+            <span className="text-brand">🥳</span>{" "}
+            <LocalizedText message="yearsShipping" />
           </div>
         </div>
       </div>

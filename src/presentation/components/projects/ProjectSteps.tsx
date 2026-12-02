@@ -1,3 +1,9 @@
+"use client";
+
+import {
+  createContentEntries,
+  useTranslatedValues,
+} from "@/presentation/localization/useTranslatedValues";
 import { projectAccentStyles, type ProjectAccent } from "./project-accent";
 
 export interface ProjectStep {
@@ -11,6 +17,7 @@ interface ProjectStepsProps {
   description?: string;
   steps: ProjectStep[];
   accent?: ProjectAccent;
+  translationScope?: string;
 }
 
 export default function ProjectSteps({
@@ -19,19 +26,27 @@ export default function ProjectSteps({
   description,
   steps,
   accent = "brand",
+  translationScope = "projects.steps",
 }: ProjectStepsProps) {
   const accentStyles = projectAccentStyles[accent];
+  const { values: translatedCopy, isLoading } = useTranslatedValues(
+    createContentEntries(translationScope, [
+      title,
+      description ?? "",
+      ...steps.flatMap((step) => [step.title, step.description]),
+    ]),
+  );
 
   return (
-    <section id={id} className="scroll-mt-24 border-y border-paper-line bg-paper-raised py-14 dark:border-night-line dark:bg-night-raised sm:py-20">
+    <section id={id} className="scroll-mt-24 border-y border-paper-line bg-paper-raised py-14 dark:border-night-line dark:bg-night-raised sm:py-20" aria-busy={isLoading}>
       <div className="container-page">
         <div className="max-w-2xl">
           <h2 className="font-display text-3xl font-semibold tracking-tight text-ink dark:text-cloud sm:text-4xl">
-            {title}
+            {isLoading ? <span className="skeleton-shimmer block h-9 w-64" /> : translatedCopy[0]}
           </h2>
           {description && (
             <p className="mt-3 leading-relaxed text-ink-soft dark:text-cloud-soft">
-              {description}
+              {isLoading ? <span className="skeleton-shimmer block h-12 w-full" /> : translatedCopy[1]}
             </p>
           )}
         </div>
@@ -45,10 +60,10 @@ export default function ProjectSteps({
                 {String(index + 1).padStart(2, "0")}
               </span>
               <h3 className="mt-2 font-display text-lg font-semibold text-ink dark:text-cloud">
-                {step.title}
+                {isLoading ? <span className="skeleton-shimmer block h-5 w-32" /> : translatedCopy[2 + index * 2]}
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-ink-soft dark:text-cloud-soft">
-                {step.description}
+                {isLoading ? <span className="skeleton-shimmer block h-12 w-full" /> : translatedCopy[3 + index * 2]}
               </p>
             </li>
           ))}

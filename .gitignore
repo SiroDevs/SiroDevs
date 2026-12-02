@@ -12,6 +12,7 @@
 .DS_Store
 *.pem
 *.zip
+*.gz
 .wakatime-project
 
 # env files
@@ -21,3 +22,6 @@
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+/.aws/
+/.codex/

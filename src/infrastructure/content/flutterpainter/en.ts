@@ -1,13 +1,4 @@
-import {
-  Bookmark,
-  Box,
-  CloudDownload,
-  History,
-  Layers,
-  ListChecks,
-  Palette,
-  PenLine,
-} from "lucide-react";
+import type { ProjectFeature } from "@/domain/entities/project-feature";
 
 export const flutterPainterContent = {
   metadata: {
@@ -60,54 +51,54 @@ export const flutterPainterContent = {
       "Build a drawing from individual shapes, keep the structure editable, and choose how the Dart code is organized.",
     items: [
       {
-        icon: PenLine,
+        icon: "pen",
         title: "Draw with flexible tools",
         description:
           "Create rectangles, ellipses, lines, polygons, open paths, and smoothed freehand strokes.",
       },
       {
-        icon: ListChecks,
+        icon: "list",
         title: "Refine every shape",
         description:
           "Select one or many shapes, then move, resize, rotate, group, and edit path points.",
       },
       {
-        icon: Layers,
+        icon: "layers",
         title: "Keep work organized",
         description:
           "Use layers and an expandable item tree to arrange drawings, groups, and their parts.",
       },
       {
-        icon: Box,
+        icon: "box",
         title: "Create 3D objects",
         description:
           "Convert a layer into a 3D model, then adjust each shape’s thickness and depth.",
       },
       {
-        icon: Bookmark,
+        icon: "bookmark",
         title: "Trace with reference images",
         description:
           "Place an image on a layer, adjust it while drawing, and keep it with the project file.",
       },
       {
-        icon: History,
+        icon: "history",
         title: "Pick up where you left off",
         description:
           "Keep projects open in tabs with undo, redo, auto-save, and draft recovery.",
       },
       {
-        icon: CloudDownload,
+        icon: "download",
         title: "Export usable Dart code",
         description:
           "Generate a refactored set of files or one monolithic painter that uses dart:ui.",
       },
       {
-        icon: Palette,
+        icon: "palette",
         title: "Make the workspace yours",
         description:
           "Choose light or dark themes and switch between minimal and advanced layouts.",
       },
-    ],
+    ] satisfies ProjectFeature[],
   },
   download: {
     title: "Get FlutterPainter for your desktop.",
