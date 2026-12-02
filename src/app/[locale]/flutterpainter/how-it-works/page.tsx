@@ -39,7 +39,11 @@ export default function FlutterPainterHowItWorksPage() {
   const content = flutterPainterHowItWorksContent;
 
   return (
-    <ProjectLandingShell navigation={flutterPainterContent.navigation} accent="flutter">
+    <ProjectLandingShell
+      navigation={flutterPainterContent.navigation}
+      accent="flutter"
+      navigationTranslationScope="flutterpainter.navigation"
+    >
       <ProjectHero {...content.hero} accent="flutter" translationScope="flutterpainter.guide.hero" />
       <ProjectSteps
         id="workflow"

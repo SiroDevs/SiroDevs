@@ -1,24 +1,55 @@
 "use client";
 
-import type { LucideIcon } from "lucide-react";
+import {
+  Bookmark,
+  Box,
+  CloudDownload,
+  Footprints,
+  Gamepad2,
+  History,
+  Layers,
+  ListChecks,
+  ListMusic,
+  Palette,
+  PenLine,
+  Route,
+  Trophy,
+  Users,
+  type LucideIcon,
+} from "lucide-react";
+import type {
+  ProjectFeature,
+  ProjectFeatureIcon,
+} from "@/domain/entities/project-feature";
 import {
   createContentEntries,
   useTranslatedValues,
 } from "@/presentation/localization/useTranslatedValues";
 import { projectAccentStyles, type ProjectAccent } from "./project-accent";
 
-export interface ProjectFeature {
-  icon: LucideIcon;
-  title: string;
-  description: string;
-}
+const featureIcons: Record<ProjectFeatureIcon, LucideIcon> = {
+  bookmark: Bookmark,
+  box: Box,
+  download: CloudDownload,
+  footprints: Footprints,
+  gamepad: Gamepad2,
+  history: History,
+  layers: Layers,
+  list: ListChecks,
+  music: ListMusic,
+  palette: Palette,
+  pen: PenLine,
+  route: Route,
+  trophy: Trophy,
+  users: Users,
+};
 
 interface ProjectFeatureGridProps {
   id?: string;
   eyebrow?: string;
   title: string;
   description?: string;
-  features: ProjectFeature[];
+  features: readonly ProjectFeature[];
   accent?: ProjectAccent;
   translationScope?: string;
 }
@@ -58,20 +89,23 @@ export default function ProjectFeatureGrid({
         )}
       </div>
       <div className="mt-10 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
-        {features.map(({ icon: Icon, title: featureTitle }, index) => (
-          <article
-            key={featureTitle}
-            className="border-t border-paper-line py-5 dark:border-night-line"
-          >
-            <Icon size={22} strokeWidth={1.8} className={accentStyles.text} aria-hidden />
-            <h3 className="mt-4 font-display text-lg font-semibold text-ink dark:text-cloud">
-              {isLoading ? <span className="skeleton-shimmer block h-5 w-32" /> : translatedCopy[featureStartIndex + index * 2]}
-            </h3>
-            <p className="mt-2 text-sm leading-relaxed text-ink-soft dark:text-cloud-soft">
-              {isLoading ? <span className="skeleton-shimmer block h-12 w-full" /> : translatedCopy[featureStartIndex + index * 2 + 1]}
-            </p>
-          </article>
-        ))}
+        {features.map((feature, index) => {
+          const Icon = featureIcons[feature.icon];
+          return (
+            <article
+              key={feature.title}
+              className="border-t border-paper-line py-5 dark:border-night-line"
+            >
+              <Icon size={22} strokeWidth={1.8} className={accentStyles.text} aria-hidden />
+              <h3 className="mt-4 font-display text-lg font-semibold text-ink dark:text-cloud">
+                {isLoading ? <span className="skeleton-shimmer block h-5 w-32" /> : translatedCopy[featureStartIndex + index * 2]}
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-ink-soft dark:text-cloud-soft">
+                {isLoading ? <span className="skeleton-shimmer block h-12 w-full" /> : translatedCopy[featureStartIndex + index * 2 + 1]}
+              </p>
+            </article>
+          );
+        })}
       </div>
     </section>
   );

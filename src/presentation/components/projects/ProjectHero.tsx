@@ -3,7 +3,7 @@
 import { useLocale } from "@/presentation/localization/LocaleProvider";
 import Image from "next/image";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
-import type { ReactNode } from "react";
+import { SiFlutter } from "react-icons/si";
 import {
   createContentEntries,
   useTranslatedValues,
@@ -23,7 +23,7 @@ interface ProjectHeroProps {
   note?: string;
   image?: string;
   imageAlt?: string;
-  brandIcon?: ReactNode;
+  brandIcon?: "flutter";
   accent?: ProjectAccent;
   translationScope?: string;
   primaryAction: ProjectAction;
@@ -65,10 +65,10 @@ export default function ProjectHero({
       }`}
     >
       <div className={image ? "" : "mx-auto max-w-4xl"}>
-        {brandIcon && (
+        {brandIcon === "flutter" && (
           <div className={`mb-5 flex ${image ? "justify-start" : "justify-center"}`}>
             <span className={`inline-flex size-16 items-center justify-center rounded-2xl border ${accentStyles.iconSurface}`}>
-              {brandIcon}
+              <SiFlutter className="size-9" aria-hidden />
             </span>
           </div>
         )}

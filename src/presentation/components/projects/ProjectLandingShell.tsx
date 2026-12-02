@@ -6,6 +6,10 @@ import { useLocale } from "@/presentation/localization/LocaleProvider";
 import LanguageSwitcher from "@/presentation/localization/LanguageSwitcher";
 import ScrollToTop from "@/presentation/components/ui/ScrollToTop";
 import ThemeToggle from "@/presentation/theme/ThemeToggle";
+import {
+  createContentEntries,
+  useTranslatedValues,
+} from "@/presentation/localization/useTranslatedValues";
 import { projectAccentStyles, type ProjectAccent } from "./project-accent";
 
 interface ProjectLandingNavigation {
@@ -17,13 +21,21 @@ export default function ProjectLandingShell({
   children,
   navigation,
   accent = "brand",
+  navigationTranslationScope,
 }: {
   children: React.ReactNode;
   navigation?: ProjectLandingNavigation;
   accent?: ProjectAccent;
+  navigationTranslationScope?: string;
 }) {
   const { localizePath } = useLocale();
   const accentStyles = projectAccentStyles[accent];
+  const navigationCopy = navigation
+    ? [...navigation.links.map((link) => link.label), navigation.action.label]
+    : [];
+  const { values: translatedNavigation } = useTranslatedValues(
+    createContentEntries(navigationTranslationScope ?? "projects.navigation", navigationCopy),
+  );
 
   return (
     <>
@@ -37,13 +49,13 @@ export default function ProjectLandingShell({
               SIRO <span className="text-brand">DEVS</span>
             </a>
             <div className="hidden items-center gap-7 md:flex">
-              {navigation.links.map((link) => (
+              {navigation.links.map((link, index) => (
                 <a
                   key={link.href}
                   href={localizePath(link.href)}
                   className={`font-mono text-sm text-ink-soft transition-colors dark:text-cloud-soft ${accentStyles.hoverText}`}
                 >
-                  {link.label}
+                  {translatedNavigation[index]}
                 </a>
               ))}
             </div>
@@ -58,7 +70,7 @@ export default function ProjectLandingShell({
                 })}
                 className={`rounded-lg px-3 py-2 font-mono text-xs font-semibold text-white transition-colors sm:px-4 sm:text-sm ${accentStyles.action}`}
               >
-                {navigation.action.label}
+                {translatedNavigation[navigation.links.length]}
               </a>
             </div>
           </nav>

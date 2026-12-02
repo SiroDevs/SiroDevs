@@ -6,7 +6,6 @@ import ProjectHero from "@/presentation/components/projects/ProjectHero";
 import ProjectLandingShell from "@/presentation/components/projects/ProjectLandingShell";
 import ProjectScreenshotGallery from "@/presentation/components/projects/ProjectScreenshotGallery";
 import { flutterPainterContent } from "@/infrastructure/content/flutterpainter/en";
-import { SiFlutter } from "react-icons/si";
 
 export const dynamic = "force-dynamic";
 
@@ -14,11 +13,15 @@ export default function FlutterPainterPage() {
   const content = flutterPainterContent;
 
   return (
-    <ProjectLandingShell navigation={content.navigation} accent="flutter">
+    <ProjectLandingShell
+      navigation={content.navigation}
+      accent="flutter"
+      navigationTranslationScope="flutterpainter.navigation"
+    >
       <ProjectHero
         {...content.hero}
         accent="flutter"
-        brandIcon={<SiFlutter className="size-9" aria-hidden />}
+        brandIcon="flutter"
         translationScope="flutterpainter.hero"
       />
       <ProjectScreenshotGallery
