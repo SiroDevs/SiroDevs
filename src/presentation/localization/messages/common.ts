@@ -47,4 +47,6 @@ export const englishMessages: Translations = {
   getAppToday: "Get {appName} today",
   freeOffline: "Free to download, and works great offline.",
   appPreview: "{appName} shown on a phone screen",
+  metaDescription:
+    "Software developer engineer with 7+ years shipping production apps across Android, iOS, Flutter, React and .NET. Based in Nairobi, Kenya.",
 };

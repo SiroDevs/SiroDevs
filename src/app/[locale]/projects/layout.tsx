@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withLocaleMetadata } from "@/presentation/localization/metadata";
 
 import { info } from "@/infrastructure/content/songlib/app-info";
 import { theme } from "@/infrastructure/content/songlib/theme";
@@ -9,7 +10,7 @@ const description = "Every shipped app, revived portal, and long-running side pr
 const url = `${site.url}/projects`;
 const ogImage = theme.heroImage ?? info.appIcon;
 
-export const metadata: Metadata = {
+const baseMetadata: Metadata = {
   title,
   description: description,
   keywords: [
@@ -48,6 +49,14 @@ export const metadata: Metadata = {
   },
   robots: { index: true, follow: true },
 };
+
+export function generateMetadata({
+  params,
+}: {
+  params: { locale: string };
+}): Metadata {
+  return withLocaleMetadata(baseMetadata, params.locale, "/projects");
+}
 
 export default function PageLayout({
   children,

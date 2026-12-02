@@ -23,14 +23,14 @@ function formatUpdatedDate(locale: string): string {
 
 // Displays the privacy policy for a selected app and locale.
 export default function PrivacyPolicy({ info }: PrivacyPolicyProps) {
-  const { locale, translate } = useLocale();
+  const { locale, translate, localizePath } = useLocale();
   const copy = privacyPolicyCopies[locale];
 
   return (
     <div className="container-page py-8 sm:py-12">
       <div className="mx-auto max-w-3xl">
         <Link
-          href={`/${info.slug}`}
+          href={localizePath(`/${info.slug}`)}
           className="inline-flex items-center gap-1.5 font-mono text-sm text-ink-soft transition-colors hover:text-brand dark:text-cloud-soft"
         >
           <ArrowLeft size={15} />
@@ -99,7 +99,7 @@ export default function PrivacyPolicy({ info }: PrivacyPolicyProps) {
             </h2>
             <p className="mt-2">
               {copy.contact.beforeLink}
-              <Link href="/#contact" className="font-semibold text-brand underline">
+              <Link href={localizePath("/#contact")} className="font-semibold text-brand underline">
                 {translate("contact")}
               </Link>
               {copy.contact.afterLink}

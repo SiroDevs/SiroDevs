@@ -68,6 +68,7 @@ export type TranslationKey =
   | "availableOn"
   | "getAppToday"
   | "freeOffline"
-  | "appPreview";
+  | "appPreview"
+  | "metaDescription";
 
 export type Translations = Record<TranslationKey, string>;

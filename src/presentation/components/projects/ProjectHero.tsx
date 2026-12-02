@@ -1,5 +1,6 @@
 "use client";
 
+import { useLocale } from "@/presentation/localization/LocaleProvider";
 import Image from "next/image";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import type { ReactNode } from "react";
@@ -43,6 +44,7 @@ export default function ProjectHero({
   secondaryAction,
 }: ProjectHeroProps) {
   const accentStyles = projectAccentStyles[accent];
+  const { localizePath } = useLocale();
   const { values: translatedCopy, isLoading } = useTranslatedValues(
     createContentEntries(translationScope, [
       eyebrow,
@@ -94,7 +96,7 @@ export default function ProjectHero({
           className={`mt-7 flex flex-wrap gap-3 ${image ? "" : "justify-center"}`}
         >
           <a
-            href={primaryAction.href}
+            href={localizePath(primaryAction.href)}
             {...(primaryAction.external && {
               target: "_blank",
               rel: "noopener noreferrer",
@@ -109,7 +111,7 @@ export default function ProjectHero({
             )}
           </a>
           <a
-            href={secondaryAction.href}
+            href={localizePath(secondaryAction.href)}
             {...(secondaryAction.external && {
               target: "_blank",
               rel: "noopener noreferrer",

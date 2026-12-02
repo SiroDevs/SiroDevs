@@ -1,5 +1,6 @@
 "use client";
 
+import { useLocale } from "@/presentation/localization/LocaleProvider";
 import { ArrowUpRight } from "lucide-react";
 import {
   createContentEntries,
@@ -23,6 +24,7 @@ export default function ProjectBottomCta({
   external,
   translationScope = "projects.cta",
 }: ProjectBottomCtaProps) {
+  const { localizePath } = useLocale();
   const { values: translatedCopy, isLoading } = useTranslatedValues(
     createContentEntries(translationScope, [title, description, label]),
   );
@@ -39,7 +41,7 @@ export default function ProjectBottomCta({
           </p>
         </div>
         <a
-          href={href}
+          href={localizePath(href)}
           {...(external && { target: "_blank", rel: "noopener noreferrer" })}
           className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg border border-brand bg-brand px-5 py-3 font-mono text-sm font-semibold text-white transition-colors hover:bg-brand-dark"
         >

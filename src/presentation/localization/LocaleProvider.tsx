@@ -1,57 +1,58 @@
 "use client";
 
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
-import {
-  defaultLocale,
-  detectSupportedLocale,
-  getLanguage,
-  isLocaleCode,
-} from "./languages";
+import { createContext, useCallback, useContext, useMemo } from "react";
+import { usePathname, useRouter } from "next/navigation";
+import { LOCALE_COOKIE, LOCALE_COOKIE_MAX_AGE, localizePath, switchLocalePath } from "./routing";
 import { messages } from "./messages";
 import type { LocaleCode, TranslationKey } from "./types";
-
-const LOCALE_STORAGE_KEY = "sirodevs.locale";
 
 interface LocaleContextValue {
   locale: LocaleCode;
   setLocale: (locale: LocaleCode) => void;
   translate: (key: TranslationKey) => string;
+  /** Prefixes an internal href with the active locale ("/projects" -> "/sw/projects"). */
+  localizePath: (href: string) => string;
+  /** Pre-generated translations of long-form content, keyed by source-string hash. */
+  contentDictionary: Record<string, string>;
 }
 
 const LocaleContext = createContext<LocaleContextValue | null>(null);
 
-// Provides the active locale and localized interface copy.
-export default function LocaleProvider({ children }: { children: React.ReactNode }) {
-  const [locale, setCurrentLocale] = useState<LocaleCode>(defaultLocale);
+interface LocaleProviderProps {
+  locale: LocaleCode;
+  contentDictionary: Record<string, string>;
+  children: React.ReactNode;
+}
 
-  const setLocale = useCallback((nextLocale: LocaleCode) => {
-    setCurrentLocale(nextLocale);
-    window.localStorage.setItem(LOCALE_STORAGE_KEY, nextLocale);
-  }, []);
+// Provides the locale that the URL selected, plus localized interface copy.
+export default function LocaleProvider({
+  locale,
+  contentDictionary,
+  children,
+}: LocaleProviderProps) {
+  const router = useRouter();
+  const pathname = usePathname();
 
-  useEffect(() => {
-    const savedLocale = window.localStorage.getItem(LOCALE_STORAGE_KEY);
-    if (isLocaleCode(savedLocale)) {
-      setCurrentLocale(savedLocale);
-      return;
-    }
+  // Remembers the choice in a cookie (read by middleware) and navigates to the
+  // same page under the new locale prefix.
+  const setLocale = useCallback(
+    (nextLocale: LocaleCode) => {
+      document.cookie = `${LOCALE_COOKIE}=${nextLocale}; path=/; max-age=${LOCALE_COOKIE_MAX_AGE}; samesite=lax`;
+      const target = switchLocalePath(pathname, nextLocale);
+      router.push(`${target}${window.location.search}${window.location.hash}`);
+    },
+    [pathname, router],
+  );
 
-    setCurrentLocale(detectSupportedLocale(navigator.languages));
-  }, []);
-
-  useEffect(() => {
-    const language = getLanguage(locale);
-    document.documentElement.lang = language.htmlLang;
-    document.documentElement.dir = language.direction;
-  }, [locale]);
-
-  const value = useMemo(
+  const value = useMemo<LocaleContextValue>(
     () => ({
       locale,
       setLocale,
-      translate: (key: TranslationKey) => messages[locale][key],
+      translate: (key) => messages[locale][key],
+      localizePath: (href) => localizePath(locale, href),
+      contentDictionary,
     }),
-    [locale, setLocale],
+    [locale, setLocale, contentDictionary],
   );
 
   return <LocaleContext.Provider value={value}>{children}</LocaleContext.Provider>;

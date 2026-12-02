@@ -1,26 +1,27 @@
 import type { Metadata } from "next";
+import { withLocaleMetadata } from "@/presentation/localization/metadata";
 
 import MicrositeShell from "@/presentation/components/microsite/MicrositeShell";
-import { info } from "@/infrastructure/content/biblelib/app-info";
-import { theme } from "@/infrastructure/content/biblelib/theme";
-import { AppUrls } from "@/infrastructure/content/biblelib/app-urls";
+import { info } from "@/infrastructure/content/songlib/app-info";
+import { theme } from "@/infrastructure/content/songlib/theme";
+import { AppUrls } from "@/infrastructure/content/songlib/app-urls";
 import { site } from "@/config/site";
 
 const title = `${info.callout} — ${info.tagline}`;
 const url = `${site.url}/${info.slug}`;
 const ogImage = theme.heroImage ?? info.appIcon;
 
-export const metadata: Metadata = {
+const baseMetadata: Metadata = {
   title,
   description: info.description,
   keywords: [
-    "BibleLib",
-    "offline Bible app",
-    "Bible study app",
-    "multiple Bible translations app",
-    "scripture reading app",
-    "Bible bookmarks and notes",
-    "offline scripture reader",
+    "SongLib",
+    "vSongBook",
+    "Songs of Worship",
+    "Nyimbo za Injili",
+    "Believers Songbook",
+    "Virtual songbook",
+    "Jack Siro",
   ],
   alternates: { canonical: `/${info.slug}` },
   openGraph: {
@@ -41,7 +42,15 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
-export default function BibleLibLayout({
+export function generateMetadata({
+  params,
+}: {
+  params: { locale: string };
+}): Metadata {
+  return withLocaleMetadata(baseMetadata, params.locale, "/songlib");
+}
+
+export default function SongLibLayout({
   children,
 }: {
   children: React.ReactNode;
@@ -50,6 +59,7 @@ export default function BibleLibLayout({
     <MicrositeShell
       info={info}
       androidUrl={AppUrls.android}
+      iosUrl={AppUrls.ios}
       githubUrl={AppUrls.github}
       showFork={theme.showFork}
       ctaGradient={theme.ctaGradient}

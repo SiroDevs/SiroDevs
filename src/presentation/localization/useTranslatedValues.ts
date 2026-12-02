@@ -1,15 +1,13 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { collectSources } from "./collect";
 import { contentTranslations } from "./content";
 import { useLocale } from "./LocaleProvider";
-
-interface TranslationResponse {
-  translations?: unknown;
-}
+import { sourceKey } from "./sourceKey";
 
 interface TranslatedValues {
   values: string[];
+  /** Always false now that translations ship with the page; kept so callers need no changes. */
   isLoading: boolean;
 }
 
@@ -29,85 +27,21 @@ export function createContentEntries(
   }));
 }
 
-// Loads and caches a group of public content translations for the active locale.
+// Resolves a group of content strings for the active locale, synchronously.
+// Order of preference: hand-written copy in content.ts, generated translation
+// (src/i18n/content/<locale>.json), then the English source.
 export function useTranslatedValues(entries: ContentEntry[]): TranslatedValues {
-  const { locale } = useLocale();
-  const serializedValues = JSON.stringify(entries);
-  const localTranslations = contentTranslations[locale];
-  const cacheKey = useMemo(
-    () => `sirodevs.translation.${locale}.${serializedValues}`,
-    [locale, serializedValues],
+  const { locale, contentDictionary } = useLocale();
+  collectSources(entries);
+
+  if (locale === "en") {
+    return { values: entries.map((entry) => entry.source), isLoading: false };
+  }
+
+  const handWritten = contentTranslations[locale];
+  const values = entries.map(
+    (entry) =>
+      handWritten?.[entry.key] ?? contentDictionary[sourceKey(entry.source)] ?? entry.source,
   );
-  const [values, setValues] = useState(entries.map((entry) => entry.source));
-  const [isLoading, setIsLoading] = useState(locale !== "en");
-
-  useEffect(() => {
-    const sourceEntries = JSON.parse(serializedValues) as ContentEntry[];
-    const sourceCopy = sourceEntries.map((entry) => entry.source);
-    const localCopy = sourceEntries.map(
-      (entry) => localTranslations?.[entry.key] ?? entry.source,
-    );
-    const untranslatedIndexes = sourceEntries
-      .map((entry, index) => (localTranslations?.[entry.key] ? -1 : index))
-      .filter((index) => index >= 0);
-    if (locale === "en") {
-      setValues(sourceCopy);
-      setIsLoading(false);
-      return;
-    }
-
-    if (untranslatedIndexes.length === 0) {
-      setValues(localCopy);
-      setIsLoading(false);
-      return;
-    }
-
-    const cachedValues = window.sessionStorage.getItem(cacheKey);
-    if (cachedValues) {
-      setValues(JSON.parse(cachedValues) as string[]);
-      setIsLoading(false);
-      return;
-    }
-
-    const controller = new AbortController();
-    setIsLoading(true);
-    fetch("/api/translate", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        locale,
-        texts: untranslatedIndexes.map((index) => sourceCopy[index]),
-      }),
-      signal: controller.signal,
-    })
-      .then(async (response) => {
-        if (!response.ok) throw new Error("Translation unavailable");
-        return (await response.json()) as TranslationResponse;
-      })
-      .then((response) => {
-        if (
-          !Array.isArray(response.translations) ||
-          !response.translations.every((text) => typeof text === "string")
-        ) {
-          throw new Error("Translation response was invalid");
-        }
-        const translatedValues = untranslatedIndexes.reduce(
-          (mergedCopy, sourceIndex, translationIndex) => {
-            mergedCopy[sourceIndex] = (response.translations as string[])[
-              translationIndex
-            ];
-            return mergedCopy;
-          },
-          [...localCopy],
-        );
-        window.sessionStorage.setItem(cacheKey, JSON.stringify(translatedValues));
-        setValues(translatedValues);
-      })
-      .catch(() => setValues(localCopy))
-      .finally(() => setIsLoading(false));
-
-    return () => controller.abort();
-  }, [cacheKey, locale, serializedValues]);
-
-  return { values, isLoading };
+  return { values, isLoading: false };
 }

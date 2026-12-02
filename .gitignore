@@ -12,6 +12,7 @@
 .DS_Store
 *.pem
 *.zip
+*.gz
 .wakatime-project
 
 # env files

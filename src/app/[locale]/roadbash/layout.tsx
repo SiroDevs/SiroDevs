@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import { withLocaleMetadata } from "@/presentation/localization/metadata";
 import { site } from "@/config/site";
 import { roadbashContent } from "@/infrastructure/content/roadbash/en";
 
-export const metadata: Metadata = {
+const baseMetadata: Metadata = {
   title: roadbashContent.metadata.title,
   description: roadbashContent.metadata.description,
   keywords: [
@@ -38,6 +39,14 @@ export const metadata: Metadata = {
   },
   robots: { index: true, follow: true },
 };
+
+export function generateMetadata({
+  params,
+}: {
+  params: { locale: string };
+}): Metadata {
+  return withLocaleMetadata(baseMetadata, params.locale, "/roadbash");
+}
 
 export default function RoadBashLayout({
   children,

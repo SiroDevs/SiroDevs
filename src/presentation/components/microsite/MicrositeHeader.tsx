@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 
 import ThemeToggle from "@/presentation/theme/ThemeToggle";
 import LanguageSwitcher from "@/presentation/localization/LanguageSwitcher";
+import { useLocale } from "@/presentation/localization/LocaleProvider";
 import { useDevice } from "@/presentation/hooks/useDevice";
 import type { AppInfo } from "@/domain/entities/app-entity";
 
@@ -20,6 +21,7 @@ export default function MicrositeHeader({
   iosUrl,
   ctaGradient,
 }: MicrositeHeaderProps) {
+  const { localizePath } = useLocale();
   const [scrolled, setScrolled] = useState(false);
   const device = useDevice();
 
@@ -40,7 +42,7 @@ export default function MicrositeHeader({
     >
       <div className="container-page flex h-16 items-center justify-between gap-3">
         <a
-          href="/#top"
+          href={localizePath("/#top")}
           className="font-display text-lg font-semibold tracking-tight text-ink dark:text-cloud"
         >
           SIRO <span className="text-brand">DEVS</span>

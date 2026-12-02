@@ -21,7 +21,7 @@ export default function MicrositeFooter({
   githubUrl,
   showFork = true,
 }: MicrositeFooterProps) {
-  const { locale, translate } = useLocale();
+  const { locale, translate, localizePath } = useLocale();
   const year = new Date().getFullYear();
 
   return (
@@ -40,7 +40,7 @@ export default function MicrositeFooter({
             </a>
           )}
           <Link
-            href={`/${info.slug}/privacy-policy`}
+            href={localizePath(`/${info.slug}/privacy-policy`)}
             className="no-underline hover:text-brand hover:no-underline"
           >
             {privacyPolicyCopies[locale].title}
@@ -57,7 +57,7 @@ export default function MicrositeFooter({
           />
           <p className="font-mono text-xs text-ink-faint dark:text-cloud-soft">
             © {year} {info.appName} · {translate("builtBy")} {" "}
-            <a href="/" className="text-ink-soft no-underline hover:text-brand hover:no-underline dark:text-cloud-soft">
+            <a href={localizePath("/")} className="text-ink-soft no-underline hover:text-brand hover:no-underline dark:text-cloud-soft">
               Siro Jackson
             </a>
           </p>

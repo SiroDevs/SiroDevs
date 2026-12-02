@@ -16,6 +16,7 @@ export const europeanMessages = {
     sending: "جارٍ الإرسال…", sendMessage: "إرسال الرسالة", contactSuccess: "تم إرسال الرسالة — سأرد عليك قريبًا.",
     allProjects: "مشاريعي وأعمالي مفتوحة المصدر", projectIntro: "كل تطبيق تم إطلاقه، وكل بوابة تم إحياؤها، وكل مشروع جانبي طويل الأمد — من أعمال العملاء إلى التطبيقات التي ما زلت أطورها للمتعة بعد سنوات.", githubProfile: "ملف GitHub الشخصي",
     sourceCode: "الشيفرة المصدرية على GitHub", builtBy: "طُوّر بواسطة", availableOn: "متاح على", getAppToday: "احصل على {appName} اليوم", freeOffline: "تنزيل مجاني ويعمل دون اتصال.", appPreview: "{appName} معروض على شاشة هاتف",
+    metaDescription: "مهندس برمجيات بخبرة تزيد عن 7 سنوات في إطلاق تطبيقات إنتاجية على Android وiOS وFlutter وReact و.NET. مقيم في نيروبي، كينيا.",
   },
   de: {
     aboutMe: "Über mich", myProjects: "Meine Projekte", techBlog: "Tech-Blog",
@@ -32,6 +33,7 @@ export const europeanMessages = {
     sending: "Wird gesendet…", sendMessage: "Nachricht senden", contactSuccess: "Nachricht gesendet — ich melde mich bald.",
     allProjects: "Meine Projekte & Open-Source-Arbeit", projectIntro: "Jede veröffentlichte App, jedes wiederbelebte Portal und jedes langjährige Nebenprojekt — von Kundenarbeit bis zu Apps, die ich auch Jahre später noch aus Freude pflege.", githubProfile: "GitHub-Profil",
     sourceCode: "Quellcode auf GitHub", builtBy: "Erstellt von", availableOn: "Verfügbar für", getAppToday: "{appName} noch heute holen", freeOffline: "Kostenlos herunterzuladen und offline nutzbar.", appPreview: "{appName} auf einem Smartphone-Bildschirm",
+    metaDescription: "Softwareentwickler mit über 7 Jahren Erfahrung in der Auslieferung produktiver Apps für Android, iOS, Flutter, React und .NET. Ansässig in Nairobi, Kenia.",
   },
   fr: {
     aboutMe: "À propos de moi", myProjects: "Mes projets", techBlog: "Blog tech",
@@ -48,6 +50,7 @@ export const europeanMessages = {
     sending: "Envoi en cours…", sendMessage: "Envoyer le message", contactSuccess: "Message envoyé — je vous répondrai bientôt.",
     allProjects: "Mes projets et travaux open source", projectIntro: "Chaque application livrée, portail relancé et projet parallèle de longue date — des travaux clients aux applications que je continue d’entretenir par plaisir, des années plus tard.", githubProfile: "Profil GitHub",
     sourceCode: "Code source sur GitHub", builtBy: "Créé par", availableOn: "Disponible sur", getAppToday: "Télécharger {appName} aujourd’hui", freeOffline: "Téléchargement gratuit et fonctionnement hors ligne.", appPreview: "{appName} affiché sur un écran de téléphone",
+    metaDescription: "Ingénieur logiciel avec plus de 7 ans d’expérience dans la livraison d’applications en production sur Android, iOS, Flutter, React et .NET. Basé à Nairobi, au Kenya.",
   },
   it: {
     aboutMe: "Chi sono", myProjects: "I miei progetti", techBlog: "Blog tecnico",
@@ -64,9 +67,10 @@ export const europeanMessages = {
     sending: "Invio in corso…", sendMessage: "Invia messaggio", contactSuccess: "Messaggio inviato — ti risponderò presto.",
     allProjects: "I miei progetti e lavori open source", projectIntro: "Ogni app pubblicata, portale rilanciato e progetto secondario di lunga durata — dal lavoro per i clienti alle app che continuo a mantenere per piacere, anche anni dopo.", githubProfile: "Profilo GitHub",
     sourceCode: "Codice sorgente su GitHub", builtBy: "Creato da", availableOn: "Disponibile su", getAppToday: "Scarica {appName} oggi", freeOffline: "Gratuita da scaricare e perfetta anche offline.", appPreview: "{appName} mostrato sullo schermo di un telefono",
+    metaDescription: "Ingegnere software con oltre 7 anni di esperienza nel rilascio di app in produzione su Android, iOS, Flutter, React e .NET. Con sede a Nairobi, Kenya.",
   },
   "pt-BR": {
-    aboutMe: "Sobre mim", myProjects: "Meus projetos", techBlog: "Blog de tecnologia",
+    aboutMe: "Sobre mim", myProjects: "Meus projetos", techBlog: "Blog de tec",
     socialBlog: "Blog social", contactMe: "Fale comigo", openMenu: "Abrir menu",
     closeMenu: "Fechar menu", selectLanguage: "Selecionar idioma", switchToLight: "Mudar para o modo claro",
     switchToDark: "Mudar para o modo escuro", scrollToTop: "Voltar ao topo", whoAmI: "Quem sou eu",
@@ -80,6 +84,7 @@ export const europeanMessages = {
     sending: "Enviando…", sendMessage: "Enviar mensagem", contactSuccess: "Mensagem enviada — responderei em breve.",
     allProjects: "Meus projetos e trabalhos de código aberto", projectIntro: "Cada aplicativo lançado, portal recuperado e projeto paralelo de longa duração — do trabalho para clientes aos aplicativos que ainda mantenho por diversão, anos depois.", githubProfile: "Perfil do GitHub",
     sourceCode: "Código-fonte no GitHub", builtBy: "Criado por", availableOn: "Disponível em", getAppToday: "Baixe {appName} hoje", freeOffline: "Gratuito para baixar e funciona muito bem offline.", appPreview: "{appName} mostrado na tela de um celular",
+    metaDescription: "Engenheiro de software com mais de 7 anos entregando aplicativos em produção para Android, iOS, Flutter, React e .NET. Baseado em Nairóbi, Quênia.",
   },
   ru: {
     aboutMe: "Обо мне", myProjects: "Мои проекты", techBlog: "Технический блог",
@@ -96,5 +101,6 @@ export const europeanMessages = {
     sending: "Отправка…", sendMessage: "Отправить сообщение", contactSuccess: "Сообщение отправлено — я скоро отвечу.",
     allProjects: "Мои проекты и open-source работы", projectIntro: "Каждое выпущенное приложение, восстановленный портал и долгий сторонний проект — от клиентских работ до приложений, которые я продолжаю поддерживать для удовольствия спустя годы.", githubProfile: "Профиль GitHub",
     sourceCode: "Исходный код на GitHub", builtBy: "Создано", availableOn: "Доступно на", getAppToday: "Скачать {appName}", freeOffline: "Бесплатно скачивается и отлично работает офлайн.", appPreview: "{appName} на экране телефона",
+    metaDescription: "Инженер-программист с более чем 7-летним опытом выпуска production-приложений для Android, iOS, Flutter, React и .NET. Живёт в Найроби, Кения.",
   },
 } satisfies Partial<Record<LocaleCode, Translations>>;

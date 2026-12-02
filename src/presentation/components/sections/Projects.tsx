@@ -6,6 +6,7 @@ import { Card } from "@/presentation/components/ui/Card";
 import { Tag } from "@/presentation/components/ui/Tag";
 import { Eyebrow, RedDot } from "@/presentation/components/ui/Eyebrow";
 import LocalizedText from "@/presentation/localization/LocalizedText";
+import { useLocale } from "@/presentation/localization/LocaleProvider";
 import { featuredProjects } from "@/infrastructure/content/projects.data";
 import {
   createContentEntries,
@@ -13,6 +14,7 @@ import {
 } from "@/presentation/localization/useTranslatedValues";
 
 export default function Projects() {
+  const { localizePath } = useLocale();
   const sourceProjectCopy = featuredProjects.flatMap((project) => [
     project.description,
     project.linkLabel,
@@ -47,7 +49,7 @@ export default function Projects() {
             <Card
               key={p.name}
               as={isInternal ? Link : "a"}
-              href={p.href}
+              href={localizePath(p.href)}
               {...(!isInternal && { target: "_blank", rel: "noopener noreferrer" })}
               className="group flex flex-col p-6"
             >
@@ -83,7 +85,7 @@ export default function Projects() {
 
       <div className="mt-10 flex justify-center">
         <Link
-          href="/projects"
+          href={localizePath("/projects")}
           className="inline-flex items-center gap-2 rounded-full border border-ink/15 dark:border-cloud/15 px-6 py-3 font-mono text-sm text-ink dark:text-cloud transition-colors hover:border-brand hover:text-brand"
         >
           <FolderGit2 size={16} />

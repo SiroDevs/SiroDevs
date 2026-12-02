@@ -8,14 +8,14 @@ import ThemeToggle from "@/presentation/theme/ThemeToggle";
 import { mylinks } from "@/config/site";
 
 export default function Navbar() {
-  const { translate } = useLocale();
+  const { translate, localizePath } = useLocale();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const links = [
-    { href: "/#about", label: translate("aboutMe") },
-    { href: "/projects", label: translate("myProjects") },
-    { href: "/songlib", label: "SongLib" },
-    { href: "/swahilib", label: "SwahiLib" },
+    { href: localizePath("/#about"), label: translate("aboutMe") },
+    { href: localizePath("/projects"), label: translate("myProjects") },
+    { href: localizePath("/songlib"), label: "SongLib" },
+    { href: localizePath("/swahilib"), label: "SwahiLib" },
     { href: mylinks.techblog, label: translate("techBlog") },
     { href: mylinks.socialblog, label: translate("socialBlog") },
   ];
@@ -37,7 +37,7 @@ export default function Navbar() {
     >
       <nav className="container-page flex h-16 items-center justify-between">
         <a
-          href="/#top"
+          href={localizePath("/#top")}
           className="font-display text-lg font-semibold tracking-tight text-ink dark:text-cloud"
         >
           SIRO <span className="text-brand">DEVS</span>
@@ -54,7 +54,7 @@ export default function Navbar() {
             </a>
           ))}
           <a
-            href="/#contact"
+            href={localizePath("/#contact")}
             className="rounded-full bg-brand px-5 py-2 font-mono text-sm font-medium text-white transition-transform hover:scale-[1.03] active:scale-[0.98]"
           >
             {translate("contactMe")}
@@ -90,7 +90,7 @@ export default function Navbar() {
               </a>
             ))}
             <a
-              href="/#contact"
+              href={localizePath("/#contact")}
               onClick={() => setOpen(false)}
               className="mt-2 rounded-full bg-brand px-5 py-3 text-center font-mono text-sm font-medium text-white"
             >

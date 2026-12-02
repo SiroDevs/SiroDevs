@@ -1,27 +1,27 @@
 import type { Metadata } from "next";
+import { withLocaleMetadata } from "@/presentation/localization/metadata";
 
 import MicrositeShell from "@/presentation/components/microsite/MicrositeShell";
-import { info } from "@/infrastructure/content/swahilib/app-info";
-import { theme } from "@/infrastructure/content/swahilib/theme";
-import { AppUrls } from "@/infrastructure/content/swahilib/app-urls";
+import { info } from "@/infrastructure/content/biblelib/app-info";
+import { theme } from "@/infrastructure/content/biblelib/theme";
+import { AppUrls } from "@/infrastructure/content/biblelib/app-urls";
 import { site } from "@/config/site";
 
 const title = `${info.callout} — ${info.tagline}`;
 const url = `${site.url}/${info.slug}`;
 const ogImage = theme.heroImage ?? info.appIcon;
 
-export const metadata: Metadata = {
+const baseMetadata: Metadata = {
   title,
   description: info.description,
   keywords: [
-    "SwahiLib",
-    "Kamusi ya Kiswahili",
-    "Swahili dictionary app",
-    "Kiswahili Kitukuzwe",
-    "offline Swahili dictionary",
-    "Swahili idioms nahau",
-    "Swahili proverbs methali",
-    "Swahili sayings misemo",
+    "BibleLib",
+    "offline Bible app",
+    "Bible study app",
+    "multiple Bible translations app",
+    "scripture reading app",
+    "Bible bookmarks and notes",
+    "offline scripture reader",
   ],
   alternates: { canonical: `/${info.slug}` },
   openGraph: {
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     url,
     siteName: info.appName,
     images: [{ url: ogImage, width: 1200, height: 630, alt: title }],
-    locale: "sw_KE",
+    locale: "en_US",
     type: "website",
   },
   twitter: {
@@ -42,7 +42,15 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
-export default function SwahiLibLayout({
+export function generateMetadata({
+  params,
+}: {
+  params: { locale: string };
+}): Metadata {
+  return withLocaleMetadata(baseMetadata, params.locale, "/biblelib");
+}
+
+export default function BibleLibLayout({
   children,
 }: {
   children: React.ReactNode;
@@ -51,7 +59,6 @@ export default function SwahiLibLayout({
     <MicrositeShell
       info={info}
       androidUrl={AppUrls.android}
-      iosUrl={AppUrls.ios}
       githubUrl={AppUrls.github}
       showFork={theme.showFork}
       ctaGradient={theme.ctaGradient}

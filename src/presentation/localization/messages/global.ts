@@ -2,7 +2,7 @@ import type { LocaleCode, Translations } from "../types";
 
 export const globalMessages = {
   es: {
-    aboutMe: "Sobre mí", myProjects: "Mis proyectos", techBlog: "Blog de tecnología",
+    aboutMe: "Sobre mí", myProjects: "Mis proyectos", techBlog: "Blog de tec",
     socialBlog: "Blog social", contactMe: "Contáctame", openMenu: "Abrir menú",
     closeMenu: "Cerrar menú", selectLanguage: "Seleccionar idioma", switchToLight: "Cambiar a modo claro",
     switchToDark: "Cambiar a modo oscuro", scrollToTop: "Volver arriba", whoAmI: "Quién soy",
@@ -16,6 +16,7 @@ export const globalMessages = {
     sending: "Enviando…", sendMessage: "Enviar mensaje", contactSuccess: "Mensaje enviado — te responderé pronto.",
     allProjects: "Mis proyectos y trabajos de código abierto", projectIntro: "Cada aplicación publicada, portal recuperado y proyecto paralelo de larga duración — desde trabajos de clientes hasta aplicaciones que sigo manteniendo por diversión años después.", githubProfile: "Perfil de GitHub",
     sourceCode: "Código fuente en GitHub", builtBy: "Creado por", availableOn: "Disponible en", getAppToday: "Obtén {appName} hoy", freeOffline: "Descarga gratuita y excelente funcionamiento sin conexión.", appPreview: "{appName} en la pantalla de un teléfono",
+    metaDescription: "Ingeniero de software con más de 7 años lanzando aplicaciones en producción para Android, iOS, Flutter, React y .NET. Con sede en Nairobi, Kenia.",
   },
   sw: {
     aboutMe: "Kunihusu", myProjects: "Miradi yangu", techBlog: "Blogu ya Tek",
@@ -23,18 +24,19 @@ export const globalMessages = {
     closeMenu: "Funga menyu", selectLanguage: "Chagua lugha", switchToLight: "Badili hadi hali nyepesi",
     switchToDark: "Badili hadi hali nyeusi", scrollToTop: "Rudi juu", whoAmI: "Mimi ni nani",
     manifesting: "Adhihirishaye", ideasInto: "mawazo kuwa", applications: "programu.",
-    startConversation: "Anzisha mazungumzo nami", seeMyWork: "Tazama kazi zangu", yearsShipping: "Zaidi ya miaka 7 ya kutoa bidhaa",
+    startConversation: "Anzisha mazungumzo nami", seeMyWork: "Tazama kazi zangu", yearsShipping: "Zaidi ya miaka 7 ya kusanidi",
     about: "Kuhusu", aboutSiro: "Kuhusu Siro", work: "Kazi",
     siroAtWork: "Siro kazini", projects: "Miradi", siroOnProjects: "Siro kwenye miradi",
     viewAllProjects: "Tazama miradi yangu yote na kazi za chanzo huria", contact: "Mawasiliano", letsTalk: "Tuzungumze",
     name: "Jina", email: "Barua pepe", subject: "Mada",
-    message: "Ujumbe", newAppIdea: "Wazo jipya la programu", messagePlaceholder: "Tuanze mazungumzo kuhusu wazo lako la programu",
+    message: "Ujumbe", newAppIdea: "Wazo jipya la programu", messagePlaceholder: "Tuanze mazungumzo kuhusu wazo lako",
     sending: "Inatuma…", sendMessage: "Tuma ujumbe", contactSuccess: "Ujumbe umetumwa — nitakujibu hivi karibuni.",
     allProjects: "Miradi yangu na kazi za chanzo huria", projectIntro: "Kila programu iliyozinduliwa, tovuti iliyofufuliwa, na mradi wa pembeni wa muda mrefu — kuanzia kazi za wateja hadi programu ambazo bado nazitunza kwa furaha miaka baadaye.", githubProfile: "Wasifu wa GitHub",
     sourceCode: "Msimbo wa chanzo kwenye GitHub", builtBy: "Imetengenezwa na", availableOn: "Inapatikana kwenye", getAppToday: "Pata {appName} leo", freeOffline: "Ni bure kupakua na inafanya kazi vizuri bila mtandao.", appPreview: "{appName} kwenye skrini ya simu",
+    metaDescription: "Mhandisi wa programu mwenye uzoefu wa zaidi ya miaka 7 wa kutoa programu za uzalishaji kwenye Android, iOS, Flutter, React na .NET. Anaishi Nairobi, Kenya.",
   },
   tr: {
-    aboutMe: "Hakkımda", myProjects: "Projelerim", techBlog: "Teknoloji blogu",
+    aboutMe: "Hakkımda", myProjects: "Projelerim", techBlog: "Tek blogu",
     socialBlog: "Sosyal blog", contactMe: "Bana ulaşın", openMenu: "Menüyü aç",
     closeMenu: "Menüyü kapat", selectLanguage: "Dil seçin", switchToLight: "Açık moda geç",
     switchToDark: "Koyu moda geç", scrollToTop: "Yukarı çık", whoAmI: "Ben kimim",
@@ -48,5 +50,6 @@ export const globalMessages = {
     sending: "Gönderiliyor…", sendMessage: "Mesaj gönder", contactSuccess: "Mesaj gönderildi — yakında yanıt vereceğim.",
     allProjects: "Projelerim ve açık kaynak çalışmalarım", projectIntro: "Yayınlanan her uygulama, yeniden hayata geçirilen portal ve uzun soluklu yan proje — müşteri işlerinden yıllar sonra bile keyifle sürdürdüğüm uygulamalara kadar.", githubProfile: "GitHub profili",
     sourceCode: "GitHub’da kaynak kod", builtBy: "Geliştiren", availableOn: "Şuralarda mevcut", getAppToday: "{appName} bugün edinin", freeOffline: "İndirmesi ücretsizdir ve çevrimdışı da harika çalışır.", appPreview: "Telefon ekranında {appName}",
+    metaDescription: "Android, iOS, Flutter, React ve .NET’te 7 yılı aşkın süredir üretim uygulamaları yayınlayan yazılım mühendisi. Nairobi, Kenya merkezli.",
   },
 } satisfies Partial<Record<LocaleCode, Translations>>;

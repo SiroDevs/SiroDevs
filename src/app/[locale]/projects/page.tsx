@@ -9,6 +9,7 @@ import { Card } from "@/presentation/components/ui/Card";
 import { Tag } from "@/presentation/components/ui/Tag";
 import { Eyebrow, RedDot } from "@/presentation/components/ui/Eyebrow";
 import LocalizedText from "@/presentation/localization/LocalizedText";
+import { useLocale } from "@/presentation/localization/LocaleProvider";
 import { projects } from "@/infrastructure/content/projects.data";
 import { mylinks } from "@/config/site";
 import {
@@ -17,6 +18,7 @@ import {
 } from "@/presentation/localization/useTranslatedValues";
 
 export default function ProjectsPage() {
+  const { localizePath } = useLocale();
   const sourceProjectCopy = projects.flatMap((project) => [
     project.description,
     project.linkLabel,
@@ -67,7 +69,7 @@ export default function ProjectsPage() {
                 <Card
                   key={p.name}
                   as={isInternal ? Link : "a"}
-                  href={p.href}
+                  href={localizePath(p.href)}
                   {...(!isInternal && { target: "_blank", rel: "noopener noreferrer" })}
                   className="group flex flex-col p-6"
                 >

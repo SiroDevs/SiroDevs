@@ -16,6 +16,7 @@ export const asianMessages = {
     sending: "भेजा जा रहा है…", sendMessage: "संदेश भेजें", contactSuccess: "संदेश भेज दिया गया — मैं जल्द जवाब दूँगा।",
     allProjects: "मेरे प्रोजेक्ट और ओपन सोर्स कार्य", projectIntro: "हर जारी किया गया ऐप, पुनर्जीवित पोर्टल और लंबे समय का साइड प्रोजेक्ट — क्लाइंट के काम से लेकर उन ऐप्स तक जिन्हें मैं वर्षों बाद भी खुशी से बनाए रखता हूँ।", githubProfile: "GitHub प्रोफ़ाइल",
     sourceCode: "GitHub पर स्रोत कोड", builtBy: "बनाया गया", availableOn: "इन पर उपलब्ध", getAppToday: "आज ही {appName} पाएँ", freeOffline: "डाउनलोड करने के लिए मुफ़्त और ऑफ़लाइन शानदार।", appPreview: "फ़ोन स्क्रीन पर {appName}",
+    metaDescription: "7 वर्षों से अधिक अनुभव वाला सॉफ्टवेयर इंजीनियर, जो Android, iOS, Flutter, React और .NET में प्रोडक्शन ऐप्स लॉन्च करता है। नैरोबी, केन्या में स्थित।",
   },
   id: {
     aboutMe: "Tentang saya", myProjects: "Proyek saya", techBlog: "Blog teknologi",
@@ -32,6 +33,7 @@ export const asianMessages = {
     sending: "Mengirim…", sendMessage: "Kirim pesan", contactSuccess: "Pesan terkirim — saya akan segera membalas.",
     allProjects: "Proyek dan karya sumber terbuka saya", projectIntro: "Setiap aplikasi yang dirilis, portal yang dihidupkan kembali, dan proyek sampingan jangka panjang — dari pekerjaan klien hingga aplikasi yang masih saya rawat untuk bersenang-senang bertahun-tahun kemudian.", githubProfile: "Profil GitHub",
     sourceCode: "Kode sumber di GitHub", builtBy: "Dibuat oleh", availableOn: "Tersedia di", getAppToday: "Dapatkan {appName} hari ini", freeOffline: "Gratis diunduh dan bekerja dengan baik secara offline.", appPreview: "{appName} di layar ponsel",
+    metaDescription: "Insinyur perangkat lunak dengan pengalaman lebih dari 7 tahun merilis aplikasi produksi di Android, iOS, Flutter, React, dan .NET. Berbasis di Nairobi, Kenya.",
   },
   ja: {
     aboutMe: "私について", myProjects: "私のプロジェクト", techBlog: "技術ブログ",
@@ -48,6 +50,7 @@ export const asianMessages = {
     sending: "送信中…", sendMessage: "メッセージを送信", contactSuccess: "メッセージを送信しました。まもなく返信します。",
     allProjects: "私のプロジェクトとオープンソース活動", projectIntro: "リリースしたすべてのアプリ、復旧したポータル、長期にわたるサイドプロジェクト。クライアントワークから、何年経っても楽しみながら保守しているアプリまで。", githubProfile: "GitHubプロフィール",
     sourceCode: "GitHub のソースコード", builtBy: "作成者", availableOn: "利用可能", getAppToday: "今すぐ {appName} を入手", freeOffline: "無料でダウンロードでき、オフラインでも快適に使えます。", appPreview: "スマートフォン画面に表示された {appName}",
+    metaDescription: "Android、iOS、Flutter、React、.NET で7年以上、本番アプリを開発・リリースしてきたソフトウェアエンジニア。ケニアのナイロビを拠点としています。",
   },
   ko: {
     aboutMe: "소개", myProjects: "내 프로젝트", techBlog: "기술 블로그",
@@ -64,6 +67,7 @@ export const asianMessages = {
     sending: "전송 중…", sendMessage: "메시지 보내기", contactSuccess: "메시지를 보냈습니다. 곧 답변드리겠습니다.",
     allProjects: "내 프로젝트와 오픈 소스 작업", projectIntro: "출시한 모든 앱, 되살린 포털, 장기 사이드 프로젝트를 소개합니다. 고객 작업부터 몇 년이 지난 지금도 즐겁게 유지하는 앱까지 담았습니다.", githubProfile: "GitHub 프로필",
     sourceCode: "GitHub 소스 코드", builtBy: "제작", availableOn: "사용 가능", getAppToday: "지금 {appName} 받기", freeOffline: "무료로 다운로드할 수 있고 오프라인에서도 잘 작동합니다.", appPreview: "휴대폰 화면의 {appName}",
+    metaDescription: "Android, iOS, Flutter, React, .NET 전반에서 7년 이상 프로덕션 앱을 출시해 온 소프트웨어 엔지니어입니다. 케냐 나이로비에 있습니다.",
   },
   vi: {
     aboutMe: "Giới thiệu", myProjects: "Dự án của tôi", techBlog: "Blog công nghệ",
@@ -80,6 +84,7 @@ export const asianMessages = {
     sending: "Đang gửi…", sendMessage: "Gửi tin nhắn", contactSuccess: "Đã gửi tin nhắn — tôi sẽ phản hồi sớm.",
     allProjects: "Dự án và công việc mã nguồn mở của tôi", projectIntro: "Mọi ứng dụng đã phát hành, cổng thông tin được khôi phục và dự án phụ lâu dài — từ công việc khách hàng đến những ứng dụng tôi vẫn duy trì vì niềm vui sau nhiều năm.", githubProfile: "Hồ sơ GitHub",
     sourceCode: "Mã nguồn trên GitHub", builtBy: "Được xây dựng bởi", availableOn: "Có trên", getAppToday: "Tải {appName} ngay hôm nay", freeOffline: "Tải miễn phí và hoạt động tuyệt vời khi ngoại tuyến.", appPreview: "{appName} trên màn hình điện thoại",
+    metaDescription: "Kỹ sư phần mềm với hơn 7 năm kinh nghiệm phát hành ứng dụng thực tế trên Android, iOS, Flutter, React và .NET. Có trụ sở tại Nairobi, Kenya.",
   },
   "zh-CN": {
     aboutMe: "关于我", myProjects: "我的项目", techBlog: "技术博客",
@@ -96,5 +101,6 @@ export const asianMessages = {
     sending: "发送中…", sendMessage: "发送消息", contactSuccess: "消息已发送——我会尽快回复。",
     allProjects: "我的项目和开源工作", projectIntro: "每一款已发布的应用、每一个重新焕发生机的门户，以及每个长期维护的个人项目——从客户项目到多年后我仍乐于维护的应用。", githubProfile: "GitHub 主页",
     sourceCode: "GitHub 上的源代码", builtBy: "构建者", availableOn: "可用于", getAppToday: "立即获取 {appName}", freeOffline: "免费下载，离线使用也很出色。", appPreview: "手机屏幕上的 {appName}",
+    metaDescription: "拥有 7 年以上经验的软件工程师，专注于在 Android、iOS、Flutter、React 和 .NET 上交付生产级应用。常驻肯尼亚内罗毕。",
   },
 } satisfies Partial<Record<LocaleCode, Translations>>;
