@@ -1,7 +1,10 @@
 "use client";
 
 import { ChevronDown } from "lucide-react";
-import { useTranslatedValues } from "@/presentation/localization/useTranslatedValues";
+import {
+  createContentEntries,
+  useTranslatedValues,
+} from "@/presentation/localization/useTranslatedValues";
 import { projectAccentStyles, type ProjectAccent } from "./project-accent";
 
 export interface ProjectFaqItem {
@@ -15,6 +18,7 @@ interface ProjectFaqProps {
   description?: string;
   items: ProjectFaqItem[];
   accent?: ProjectAccent;
+  translationScope?: string;
 }
 
 export default function ProjectFaq({
@@ -23,13 +27,16 @@ export default function ProjectFaq({
   description,
   items,
   accent = "brand",
+  translationScope = "projects.faq",
 }: ProjectFaqProps) {
   const accentStyles = projectAccentStyles[accent];
-  const { values: translatedCopy, isLoading } = useTranslatedValues([
-    title,
-    description ?? "",
-    ...items.flatMap((item) => [item.question, item.answer]),
-  ]);
+  const { values: translatedCopy, isLoading } = useTranslatedValues(
+    createContentEntries(translationScope, [
+      title,
+      description ?? "",
+      ...items.flatMap((item) => [item.question, item.answer]),
+    ]),
+  );
 
   return (
     <section id={id} className="container-page scroll-mt-24 py-14 sm:py-20" aria-busy={isLoading}>

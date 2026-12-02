@@ -40,13 +40,14 @@ export default function FlutterPainterHowItWorksPage() {
 
   return (
     <ProjectLandingShell navigation={flutterPainterContent.navigation} accent="flutter">
-      <ProjectHero {...content.hero} accent="flutter" />
+      <ProjectHero {...content.hero} accent="flutter" translationScope="flutterpainter.guide.hero" />
       <ProjectSteps
         id="workflow"
         title={content.workflow.title}
         description={content.workflow.description}
         steps={content.workflow.steps}
         accent="flutter"
+        translationScope="flutterpainter.guide.workflow"
       />
       <ProjectSteps
         id="create-3d"
@@ -54,6 +55,7 @@ export default function FlutterPainterHowItWorksPage() {
         description={content.threeD.description}
         steps={content.threeD.steps}
         accent="flutter"
+        translationScope="flutterpainter.guide.object"
       />
       <ProjectFaq
         id="faq"
@@ -61,8 +63,9 @@ export default function FlutterPainterHowItWorksPage() {
         description={content.faq.description}
         items={content.faq.items}
         accent="flutter"
+        translationScope="flutterpainter.guide.faq"
       />
-      <ProjectBottomCta {...content.closing} />
+      <ProjectBottomCta {...content.closing} translationScope="flutterpainter.guide.cta" />
     </ProjectLandingShell>
   );
 }

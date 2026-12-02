@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { contentTranslations, type ContentKey } from "./content";
+import { contentTranslations } from "./content";
 import { useLocale } from "./LocaleProvider";
 
 interface TranslationResponse {
@@ -14,23 +14,24 @@ interface TranslatedValues {
 }
 
 export interface ContentEntry {
-  key?: ContentKey;
+  key: string;
   source: string;
 }
 
-type TranslationInput = ContentEntry[] | string[];
-
-// Normalizes legacy source strings and ID-based entries for translation.
-function normalizeEntries(input: TranslationInput): ContentEntry[] {
-  return input.map((item) =>
-    typeof item === "string" ? { source: item } : item,
-  );
+// Builds stable scoped IDs for a related set of content strings.
+export function createContentEntries(
+  scope: string,
+  sourceValues: string[],
+): ContentEntry[] {
+  return sourceValues.map((source, index) => ({
+    key: `${scope}.${index}`,
+    source,
+  }));
 }
 
 // Loads and caches a group of public content translations for the active locale.
-export function useTranslatedValues(input: TranslationInput): TranslatedValues {
+export function useTranslatedValues(entries: ContentEntry[]): TranslatedValues {
   const { locale } = useLocale();
-  const entries = normalizeEntries(input);
   const serializedValues = JSON.stringify(entries);
   const localTranslations = contentTranslations[locale];
   const cacheKey = useMemo(
@@ -44,10 +45,10 @@ export function useTranslatedValues(input: TranslationInput): TranslatedValues {
     const sourceEntries = JSON.parse(serializedValues) as ContentEntry[];
     const sourceCopy = sourceEntries.map((entry) => entry.source);
     const localCopy = sourceEntries.map(
-      (entry) => (entry.key ? localTranslations?.[entry.key] : undefined) ?? entry.source,
+      (entry) => localTranslations?.[entry.key] ?? entry.source,
     );
     const untranslatedIndexes = sourceEntries
-      .map((entry, index) => (entry.key && localTranslations?.[entry.key] ? -1 : index))
+      .map((entry, index) => (localTranslations?.[entry.key] ? -1 : index))
       .filter((index) => index >= 0);
     if (locale === "en") {
       setValues(sourceCopy);

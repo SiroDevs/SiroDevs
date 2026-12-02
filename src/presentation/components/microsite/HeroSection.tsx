@@ -7,7 +7,10 @@ import { motion, AnimatePresence } from "framer-motion";
 import type { AppInfo } from "@/domain/entities/app-entity";
 import { formatMessage } from "@/presentation/localization/format";
 import { useLocale } from "@/presentation/localization/LocaleProvider";
-import { useTranslatedValues } from "@/presentation/localization/useTranslatedValues";
+import {
+  createContentEntries,
+  useTranslatedValues,
+} from "@/presentation/localization/useTranslatedValues";
 import { useDevice } from "@/presentation/hooks/useDevice";
 import { detectDevice, getStoreVisibility } from "@/presentation/lib/device";
 
@@ -35,10 +38,9 @@ export default function HeroSection({
   rotateIntervalMs = 2800,
 }: HeroSectionProps) {
   const { translate } = useLocale();
-  const { values: translatedCopy, isLoading } = useTranslatedValues([
-    info.tagline,
-    ...texts,
-  ]);
+  const { values: translatedCopy, isLoading } = useTranslatedValues(
+    createContentEntries(`apps.${info.slug}.hero`, [info.tagline, ...texts]),
+  );
   const localizedTagline = translatedCopy[0];
   const localizedTexts = translatedCopy.slice(1);
   const [index, setIndex] = useState(0);

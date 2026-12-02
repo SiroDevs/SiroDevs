@@ -22,6 +22,7 @@ export default function SwahiLibHome() {
       />
       <FeaturesGrid
         features={features}
+        translationScope="apps.swahilib.features"
         glowClassName={theme.glowClassName}
         iconColor={theme.iconColor}
         eyebrow="Why SwahiLib"

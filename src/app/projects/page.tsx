@@ -11,7 +11,10 @@ import { Eyebrow, RedDot } from "@/presentation/components/ui/Eyebrow";
 import LocalizedText from "@/presentation/localization/LocalizedText";
 import { projects } from "@/infrastructure/content/projects.data";
 import { mylinks } from "@/config/site";
-import { useTranslatedValues } from "@/presentation/localization/useTranslatedValues";
+import {
+  createContentEntries,
+  useTranslatedValues,
+} from "@/presentation/localization/useTranslatedValues";
 
 export default function ProjectsPage() {
   const sourceProjectCopy = projects.flatMap((project) => [
@@ -19,7 +22,7 @@ export default function ProjectsPage() {
     project.linkLabel,
   ]);
   const { values: translatedProjectCopy, isLoading } = useTranslatedValues(
-    sourceProjectCopy,
+    createContentEntries("projects.list", sourceProjectCopy),
   );
   const localizedProjects = projects.map((project, index) => ({
     ...project,

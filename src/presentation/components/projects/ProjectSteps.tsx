@@ -1,6 +1,9 @@
 "use client";
 
-import { useTranslatedValues } from "@/presentation/localization/useTranslatedValues";
+import {
+  createContentEntries,
+  useTranslatedValues,
+} from "@/presentation/localization/useTranslatedValues";
 import { projectAccentStyles, type ProjectAccent } from "./project-accent";
 
 export interface ProjectStep {
@@ -14,6 +17,7 @@ interface ProjectStepsProps {
   description?: string;
   steps: ProjectStep[];
   accent?: ProjectAccent;
+  translationScope?: string;
 }
 
 export default function ProjectSteps({
@@ -22,13 +26,16 @@ export default function ProjectSteps({
   description,
   steps,
   accent = "brand",
+  translationScope = "projects.steps",
 }: ProjectStepsProps) {
   const accentStyles = projectAccentStyles[accent];
-  const { values: translatedCopy, isLoading } = useTranslatedValues([
-    title,
-    description ?? "",
-    ...steps.flatMap((step) => [step.title, step.description]),
-  ]);
+  const { values: translatedCopy, isLoading } = useTranslatedValues(
+    createContentEntries(translationScope, [
+      title,
+      description ?? "",
+      ...steps.flatMap((step) => [step.title, step.description]),
+    ]),
+  );
 
   return (
     <section id={id} className="scroll-mt-24 border-y border-paper-line bg-paper-raised py-14 dark:border-night-line dark:bg-night-raised sm:py-20" aria-busy={isLoading}>

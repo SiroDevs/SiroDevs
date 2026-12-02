@@ -21,6 +21,7 @@ export default function YouPlotHome() {
       />
       <FeaturesGrid
         features={features}
+        translationScope="apps.youplot.features"
         glowClassName={theme.glowClassName}
         iconColor={theme.iconColor}
         eyebrow="Why YouPlot"

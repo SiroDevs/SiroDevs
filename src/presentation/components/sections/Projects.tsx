@@ -7,7 +7,10 @@ import { Tag } from "@/presentation/components/ui/Tag";
 import { Eyebrow, RedDot } from "@/presentation/components/ui/Eyebrow";
 import LocalizedText from "@/presentation/localization/LocalizedText";
 import { featuredProjects } from "@/infrastructure/content/projects.data";
-import { useTranslatedValues } from "@/presentation/localization/useTranslatedValues";
+import {
+  createContentEntries,
+  useTranslatedValues,
+} from "@/presentation/localization/useTranslatedValues";
 
 export default function Projects() {
   const sourceProjectCopy = featuredProjects.flatMap((project) => [
@@ -15,7 +18,7 @@ export default function Projects() {
     project.linkLabel,
   ]);
   const { values: translatedProjectCopy, isLoading } = useTranslatedValues(
-    sourceProjectCopy,
+    createContentEntries("home.projects.featured", sourceProjectCopy),
   );
   const localizedProjects = featuredProjects.map((project, index) => ({
     ...project,

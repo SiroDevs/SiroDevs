@@ -21,6 +21,7 @@ export default function BibleLibHome() {
       />
       <FeaturesGrid
         features={features}
+        translationScope="apps.biblelib.features"
         glowClassName={theme.glowClassName}
         iconColor={theme.iconColor}
         eyebrow="Why BibleLib"

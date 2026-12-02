@@ -7,7 +7,7 @@ import LocalizedText from "@/presentation/localization/LocalizedText";
 import { useTranslatedValues } from "@/presentation/localization/useTranslatedValues";
 
 const HERO_INTRODUCTION =
-  "A software development engineer based in Nairobi with many years of manifesting ideas into apps, spanning Flutter, Android, iOS, and frontend. I took Britam's Financial Advisor app from the ground up to the App Store and Play Store, reducing client onboarding to a paperless, three-minute experience.";
+  "A software development engineer based in Nairobi with many years of manifesting ideas into apps, spanning Flutter, Android, iOS, and frontend. I took Britam's Financial Advisor app from the ground up to the App Store and Play Store, reducing client onboarding to a paperless, 3-minute experience.";
 
 export default function Hero() {
   const { values: translatedCopy, isLoading } = useTranslatedValues([

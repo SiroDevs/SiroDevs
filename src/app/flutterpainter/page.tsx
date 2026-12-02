@@ -19,12 +19,14 @@ export default function FlutterPainterPage() {
         {...content.hero}
         accent="flutter"
         brandIcon={<SiFlutter className="size-9" aria-hidden />}
+        translationScope="flutterpainter.hero"
       />
       <ProjectScreenshotGallery
         id="screenshots"
         title={content.screenshots.title}
         description={content.screenshots.description}
         screenshots={content.screenshots.items}
+        translationScope="flutterpainter.screenshots"
       />
       <ProjectFeatureGrid
         id="features"
@@ -32,6 +34,7 @@ export default function FlutterPainterPage() {
         description={content.features.description}
         features={content.features.items}
         accent="flutter"
+        translationScope="flutterpainter.features"
       />
       <Suspense fallback={<FlutterPainterDownloadSkeleton />}>
         <FlutterPainterDownloadSection />

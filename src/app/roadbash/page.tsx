@@ -12,12 +12,13 @@ export default function RoadBashPage() {
 
   return (
     <ProjectLandingShell>
-      <ProjectHero {...content.hero} />
+      <ProjectHero {...content.hero} translationScope="roadbash.hero" />
       <ProjectScreenshotGallery
         id="screenshots"
         title={content.screenshots.title}
         description={content.screenshots.description}
         screenshots={content.screenshots.items}
+        translationScope="roadbash.screenshots"
       />
       <ProjectFeatureGrid
         id="features"
@@ -25,12 +26,14 @@ export default function RoadBashPage() {
         title={content.features.title}
         description={content.features.description}
         features={content.features.items}
+        translationScope="roadbash.features"
       />
       <ProjectFeatureGrid
         id="controls"
         title={content.controls.title}
         description={content.controls.description}
         features={content.controls.items}
+        translationScope="roadbash.controls"
       />
       <ProjectBottomCta
         title={content.closing.title}
@@ -38,6 +41,7 @@ export default function RoadBashPage() {
         label={content.closing.label}
         href={content.closing.href}
         external
+        translationScope="roadbash.cta"
       />
     </ProjectLandingShell>
   );

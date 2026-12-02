@@ -32,7 +32,10 @@ import {
 
 import GlowCard from "@/presentation/components/microsite/GlowCard";
 import type { AppFeature } from "@/domain/entities/app-entity";
-import { useTranslatedValues } from "@/presentation/localization/useTranslatedValues";
+import {
+  createContentEntries,
+  useTranslatedValues,
+} from "@/presentation/localization/useTranslatedValues";
 
 const ICONS: Record<string, LucideIcon> = {
   search: Search,
@@ -68,6 +71,7 @@ function resolveIcon(key?: string): LucideIcon {
 
 interface FeaturesGridProps {
   features: AppFeature[];
+  translationScope?: string;
   glowClassName?: string;
   iconColor?: string;
   eyebrow?: string;
@@ -77,6 +81,7 @@ interface FeaturesGridProps {
 
 export default function FeaturesGrid({
   features,
+  translationScope = "apps.features",
   glowClassName,
   iconColor = "#FFF",
   eyebrow,
@@ -88,10 +93,9 @@ export default function FeaturesGrid({
     feature.description,
   ]);
   const headingCopy = [eyebrow ?? "", title ?? "", subtitle ?? ""];
-  const { values: translatedCopy, isLoading } = useTranslatedValues([
-    ...featureCopy,
-    ...headingCopy,
-  ]);
+  const { values: translatedCopy, isLoading } = useTranslatedValues(
+    createContentEntries(translationScope, [...featureCopy, ...headingCopy]),
+  );
   const headingIndex = featureCopy.length;
   const localizedFeatures = features.map((feature, index) => ({
     ...feature,

@@ -8,7 +8,10 @@ import {
   experience,
   earlierExperience,
 } from "@/infrastructure/content/experience.data";
-import { useTranslatedValues } from "@/presentation/localization/useTranslatedValues";
+import {
+  createContentEntries,
+  useTranslatedValues,
+} from "@/presentation/localization/useTranslatedValues";
 
 const EXPERIENCE_COPY = [
   ...experience.flatMap((item) => [item.title, item.duration, ...item.bullets]),
@@ -16,7 +19,9 @@ const EXPERIENCE_COPY = [
 ];
 
 export default function WorkExperience() {
-  const { values: translatedCopy, isLoading } = useTranslatedValues(EXPERIENCE_COPY);
+  const { values: translatedCopy, isLoading } = useTranslatedValues(
+    createContentEntries("home.experience", EXPERIENCE_COPY),
+  );
   let copyIndex = 0;
   const localizedExperience = experience.map((item) => {
     const title = translatedCopy[copyIndex++];

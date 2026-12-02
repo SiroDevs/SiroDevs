@@ -10,7 +10,7 @@ export const contentKeys = {
 } as const;
 
 export type ContentKey = (typeof contentKeys)[keyof typeof contentKeys];
-type ContentTranslations = Partial<Record<LocaleCode, Partial<Record<ContentKey, string>>>>;
+type ContentTranslations = Partial<Record<LocaleCode, Record<string, string>>>;
 
 export const contentTranslations: ContentTranslations = {
   ar: { [contentKeys.heroIntroduction]: "أنا مهندس تطوير برمجيات في نيروبي بخبرة طويلة في تحويل الأفكار إلى تطبيقات باستخدام Flutter وAndroid وiOS والواجهات الأمامية. طورت تطبيق المستشار المالي لشركة Britam من الصفر حتى إطلاقه على App Store وPlay Store، مما خفض تسجيل العملاء إلى تجربة رقمية بلا أوراق تستغرق ثلاث دقائق." },

@@ -1,7 +1,10 @@
 "use client";
 
 import type { LucideIcon } from "lucide-react";
-import { useTranslatedValues } from "@/presentation/localization/useTranslatedValues";
+import {
+  createContentEntries,
+  useTranslatedValues,
+} from "@/presentation/localization/useTranslatedValues";
 import { projectAccentStyles, type ProjectAccent } from "./project-accent";
 
 export interface ProjectFeature {
@@ -17,6 +20,7 @@ interface ProjectFeatureGridProps {
   description?: string;
   features: ProjectFeature[];
   accent?: ProjectAccent;
+  translationScope?: string;
 }
 
 export default function ProjectFeatureGrid({
@@ -26,6 +30,7 @@ export default function ProjectFeatureGrid({
   description,
   features,
   accent = "brand",
+  translationScope = "projects.features",
 }: ProjectFeatureGridProps) {
   const accentStyles = projectAccentStyles[accent];
   const sourceCopy = [
@@ -34,7 +39,9 @@ export default function ProjectFeatureGrid({
     description ?? "",
     ...features.flatMap((feature) => [feature.title, feature.description]),
   ];
-  const { values: translatedCopy, isLoading } = useTranslatedValues(sourceCopy);
+  const { values: translatedCopy, isLoading } = useTranslatedValues(
+    createContentEntries(translationScope, sourceCopy),
+  );
   const featureStartIndex = 3;
 
   return (

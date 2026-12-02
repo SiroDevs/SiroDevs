@@ -1,7 +1,10 @@
 "use client";
 
 import Image from "next/image";
-import { useTranslatedValues } from "@/presentation/localization/useTranslatedValues";
+import {
+  createContentEntries,
+  useTranslatedValues,
+} from "@/presentation/localization/useTranslatedValues";
 
 export interface ProjectScreenshot {
   title: string;
@@ -14,6 +17,7 @@ interface ProjectScreenshotGalleryProps {
   title: string;
   description?: string;
   screenshots: ProjectScreenshot[];
+  translationScope?: string;
 }
 
 export default function ProjectScreenshotGallery({
@@ -21,12 +25,15 @@ export default function ProjectScreenshotGallery({
   title,
   description,
   screenshots,
+  translationScope = "projects.screenshots",
 }: ProjectScreenshotGalleryProps) {
-  const { values: translatedCopy, isLoading } = useTranslatedValues([
-    title,
-    description ?? "",
-    ...screenshots.flatMap((screenshot) => [screenshot.title, screenshot.alt]),
-  ]);
+  const { values: translatedCopy, isLoading } = useTranslatedValues(
+    createContentEntries(translationScope, [
+      title,
+      description ?? "",
+      ...screenshots.flatMap((screenshot) => [screenshot.title, screenshot.alt]),
+    ]),
+  );
 
   return (
     <section id={id} className="scroll-mt-24 border-y border-paper-line bg-paper-raised py-14 dark:border-night-line dark:bg-night-raised sm:py-20" aria-busy={isLoading}>

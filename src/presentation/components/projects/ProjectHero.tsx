@@ -3,7 +3,10 @@
 import Image from "next/image";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import type { ReactNode } from "react";
-import { useTranslatedValues } from "@/presentation/localization/useTranslatedValues";
+import {
+  createContentEntries,
+  useTranslatedValues,
+} from "@/presentation/localization/useTranslatedValues";
 import { projectAccentStyles, type ProjectAccent } from "./project-accent";
 
 interface ProjectAction {
@@ -21,6 +24,7 @@ interface ProjectHeroProps {
   imageAlt?: string;
   brandIcon?: ReactNode;
   accent?: ProjectAccent;
+  translationScope?: string;
   primaryAction: ProjectAction;
   secondaryAction: ProjectAction;
 }
@@ -34,19 +38,22 @@ export default function ProjectHero({
   imageAlt,
   brandIcon,
   accent = "brand",
+  translationScope = "projects.hero",
   primaryAction,
   secondaryAction,
 }: ProjectHeroProps) {
   const accentStyles = projectAccentStyles[accent];
-  const { values: translatedCopy, isLoading } = useTranslatedValues([
-    eyebrow,
-    title,
-    description,
-    note ?? "",
-    primaryAction.label,
-    secondaryAction.label,
-    imageAlt ?? "",
-  ]);
+  const { values: translatedCopy, isLoading } = useTranslatedValues(
+    createContentEntries(translationScope, [
+      eyebrow,
+      title,
+      description,
+      note ?? "",
+      primaryAction.label,
+      secondaryAction.label,
+      imageAlt ?? "",
+    ]),
+  );
 
   return (
     <section

@@ -1,7 +1,10 @@
 "use client";
 
 import { ArrowUpRight } from "lucide-react";
-import { useTranslatedValues } from "@/presentation/localization/useTranslatedValues";
+import {
+  createContentEntries,
+  useTranslatedValues,
+} from "@/presentation/localization/useTranslatedValues";
 
 interface ProjectBottomCtaProps {
   title: string;
@@ -9,6 +12,7 @@ interface ProjectBottomCtaProps {
   label: string;
   href: string;
   external?: boolean;
+  translationScope?: string;
 }
 
 export default function ProjectBottomCta({
@@ -17,12 +21,11 @@ export default function ProjectBottomCta({
   label,
   href,
   external,
+  translationScope = "projects.cta",
 }: ProjectBottomCtaProps) {
-  const { values: translatedCopy, isLoading } = useTranslatedValues([
-    title,
-    description,
-    label,
-  ]);
+  const { values: translatedCopy, isLoading } = useTranslatedValues(
+    createContentEntries(translationScope, [title, description, label]),
+  );
 
   return (
     <section className="container-page py-14 sm:py-20" aria-busy={isLoading}>

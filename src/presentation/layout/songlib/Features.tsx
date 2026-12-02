@@ -9,7 +9,10 @@ import type { SongLibBook } from "@/domain/entities/app-entity";
 import { fetchBooks } from "@/infrastructure/songlib/songlib-api";
 import FeaturesGrid from "@/presentation/components/microsite/FeaturesGrid";
 import BookCard, { BookCardSkeleton } from "@/presentation/layout/songlib/BookCard";
-import { useTranslatedValues } from "@/presentation/localization/useTranslatedValues";
+import {
+  createContentEntries,
+  useTranslatedValues,
+} from "@/presentation/localization/useTranslatedValues";
 
 const SONG_LIBRARY_COPY = [
   "Song Library",
@@ -19,7 +22,7 @@ const SONG_LIBRARY_COPY = [
 
 export default function Features() {
   const { values: translatedCopy, isLoading: isCopyLoading } = useTranslatedValues(
-    SONG_LIBRARY_COPY,
+    createContentEntries("apps.songlib.library", SONG_LIBRARY_COPY),
   );
   const [books, setBooks] = useState<SongLibBook[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
@@ -78,6 +81,7 @@ export default function Features() {
 
       <FeaturesGrid
         features={features}
+        translationScope="apps.songlib.features"
         glowClassName={theme.glowClassName}
         iconColor={theme.iconColor}
         eyebrow="Why SongLib"
